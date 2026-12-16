@@ -56,7 +56,7 @@ describe("POST /api/chat", () => {
 
   it("sends the whole conversation with the visitor's currency and returns the AI answer", async () => {
     vi.stubEnv("GROQ_API_KEY", "test-key")
-    const calls = mockGroq("A Shopify store starts from PKR 90,000 and usually launches in 2–4 weeks.")
+    const calls = mockGroq("A Shopify store starts from PKR 140,000 and usually launches in 2–4 weeks.")
     const res = await post({
       messages: [
         { role: "user", content: "Do you build online stores?" },
@@ -65,7 +65,7 @@ describe("POST /api/chat", () => {
       ],
       currency: "PKR",
     })
-    expect((await res.json()).reply).toContain("PKR 90,000")
+    expect((await res.json()).reply).toContain("PKR 140,000")
     const sent = calls[0].messages
     expect(sent[0].role).toBe("system")
     expect(sent[0].content).toContain("in PKR unless the visitor asks")
@@ -74,9 +74,9 @@ describe("POST /api/chat", () => {
 
   it("in the UK market, gives the model the GBP figures and terms from the data file", async () => {
     vi.stubEnv("GROQ_API_KEY", "test-key")
-    const calls = mockGroq("The Starter website is from £595.")
+    const calls = mockGroq("The Starter website is from £495.")
     const res = await post({ messages: [{ role: "user", content: "How much is a website?" }], market: "GBP" })
-    expect((await res.json()).reply).toBe("The Starter website is from £595.")
+    expect((await res.json()).reply).toBe("The Starter website is from £495.")
     const system = calls[0].messages[0].content
     expect(system).toContain("in GBP unless the visitor asks")
     for (const offer of [...ukPlans, ...ukExtras]) expect(system).toContain(`${offer.name}: from ${formatGbp(offer.from)}`)

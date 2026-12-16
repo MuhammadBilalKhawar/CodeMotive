@@ -33,7 +33,7 @@ export type UkOffer = {
   contactPackage: string
 }
 
-export const extraPagePrice = 60
+export const extraPagePrice = 35
 
 const upToTwoWeeks = "Up to 2 weeks, then 1 week of revisions"
 
@@ -41,7 +41,7 @@ export const ukPlans: UkOffer[] = [
   {
     id: "starter",
     name: "Starter",
-    from: 595,
+    from: 495,
     unit: "one-time",
     isFrom: true,
     includes: [
@@ -70,7 +70,7 @@ export const ukPlans: UkOffer[] = [
   {
     id: "business",
     name: "Business",
-    from: 1095,
+    from: 795,
     unit: "one-time",
     isFrom: true,
     popular: true,
@@ -82,7 +82,7 @@ export const ukPlans: UkOffer[] = [
   {
     id: "shopify",
     name: "Shopify Store",
-    from: 1495,
+    from: 999,
     unit: "one-time",
     isFrom: true,
     includes: [
@@ -101,7 +101,7 @@ export const ukExtras: UkOffer[] = [
   {
     id: "integrations",
     name: "Integrations",
-    from: 195,
+    from: 119,
     unit: "one-time",
     isFrom: true,
     includes: ["WhatsApp", "Booking", "CRM", "Email", "Google Business Profile"],
@@ -110,7 +110,7 @@ export const ukExtras: UkOffer[] = [
   {
     id: "ai-automation",
     name: "AI automation and chatbots",
-    from: 395,
+    from: 199,
     unit: "one-time",
     isFrom: true,
     includes: [],
@@ -129,29 +129,19 @@ export const ukCarePlans: UkOffer[] = [
   {
     id: "care-basic",
     name: "Basic",
-    from: 29,
+    from: 35,
     unit: "monthly",
     isFrom: false,
     includes: ["Monitoring", "Backups", "Security updates", "Uptime checks"],
     contactPackage: "care-basic",
   },
   {
-    id: "care-standard",
-    name: "Standard",
-    from: 49,
+    id: "care-plus",
+    name: "Plus",
+    from: 65,
     unit: "monthly",
     isFrom: false,
-    includes: ["Everything in Basic", "Small monthly edits"],
-    // The contact form has a single "Care plan" service; Standard and Growth map to it.
-    contactPackage: "care-plus",
-  },
-  {
-    id: "care-growth",
-    name: "Growth",
-    from: 79,
-    unit: "monthly",
-    isFrom: false,
-    includes: ["Everything in Standard", "More edit time", "Priority support"],
+    includes: ["Everything in Basic", "Small monthly edits", "Priority support"],
     contactPackage: "care-plus",
   },
 ]
@@ -174,11 +164,11 @@ export const ukTerms = [
 
 // The "from" price shown for each service, and which UK plans fill its page.
 export const ukServices: Record<string, { from: number; unit: "one-time" | "monthly"; offers: UkOffer[] }> = {
-  websites: { from: 595, unit: "one-time", offers: ukPlans.filter((p) => p.id !== "shopify") },
-  shopify: { from: 1495, unit: "one-time", offers: ukPlans.filter((p) => p.id === "shopify") },
-  integrations: { from: 195, unit: "one-time", offers: ukExtras.filter((p) => p.id === "integrations") },
-  "ai-automation": { from: 395, unit: "one-time", offers: ukExtras.filter((p) => p.id === "ai-automation") },
-  "care-plans": { from: 29, unit: "monthly", offers: ukCarePlans },
+  websites: { from: 495, unit: "one-time", offers: ukPlans.filter((p) => p.id !== "shopify") },
+  shopify: { from: 999, unit: "one-time", offers: ukPlans.filter((p) => p.id === "shopify") },
+  integrations: { from: 119, unit: "one-time", offers: ukExtras.filter((p) => p.id === "integrations") },
+  "ai-automation": { from: 199, unit: "one-time", offers: ukExtras.filter((p) => p.id === "ai-automation") },
+  "care-plans": { from: 35, unit: "monthly", offers: ukCarePlans },
 }
 
 export const ukServiceFrom = (slug: string) => {

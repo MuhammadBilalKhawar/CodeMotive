@@ -22,19 +22,18 @@ import { GET as llmsTxt } from "@/app/llms.txt/route"
 // These literals are the written UK pricing spec, kept separate from the data
 // file on purpose: if either side drifts, this fails.
 const specPlans = [
-  { name: "Starter", from: 595, includes: ["Up to 5 pages", "Mobile-first design", "Enquiry form", "WhatsApp or contact button", "Google Maps location", "Hosting and domain setup"], raises: "Extra pages (£60 each)", delivery: "Up to 2 weeks, then 1 week of revisions" },
+  { name: "Starter", from: 495, includes: ["Up to 5 pages", "Mobile-first design", "Enquiry form", "WhatsApp or contact button", "Google Maps location", "Hosting and domain setup"], raises: "Extra pages (£35 each)", delivery: "Up to 2 weeks, then 1 week of revisions" },
   { name: "Online Ordering Site", from: 795, includes: ["Fixed template", "Order enquiry form", "Gallery", "Mobile-first design", "Hosting and domain setup"], raises: "Extra pages; custom order fields", delivery: "Up to 2 weeks, then 1 week of revisions" },
-  { name: "Business", from: 1095, popular: true, includes: ["Up to 10 pages", "A blog you can update yourself", "Booking or enquiry forms", "Hosting and domain setup"], raises: "Extra pages; extra forms", delivery: "Up to 2 weeks, then 1 week of revisions" },
-  { name: "Shopify Store", from: 1495, includes: ["Store setup and theme customisation", "Up to 30 products", "Payments (Stripe, Shopify Payments)", "UK shipping and VAT setup"], raises: "Extra products; custom features", delivery: "Timeline agreed in your quote" },
+  { name: "Business", from: 795, popular: true, includes: ["Up to 10 pages", "A blog you can update yourself", "Booking or enquiry forms", "Hosting and domain setup"], raises: "Extra pages; extra forms", delivery: "Up to 2 weeks, then 1 week of revisions" },
+  { name: "Shopify Store", from: 999, includes: ["Store setup and theme customisation", "Up to 30 products", "Payments (Stripe, Shopify Payments)", "UK shipping and VAT setup"], raises: "Extra products; custom features", delivery: "Timeline agreed in your quote" },
 ]
 const specExtras = [
-  { name: "Integrations", from: 195 },
-  { name: "AI automation and chatbots", from: 395 },
+  { name: "Integrations", from: 119 },
+  { name: "AI automation and chatbots", from: 199 },
 ]
 const specCare = [
-  { name: "Basic", from: 29, includes: ["Monitoring", "Backups", "Security updates", "Uptime checks"] },
-  { name: "Standard", from: 49, includes: ["Everything in Basic", "Small monthly edits"] },
-  { name: "Growth", from: 79, includes: ["Everything in Standard", "More edit time", "Priority support"] },
+  { name: "Basic", from: 35, includes: ["Monitoring", "Backups", "Security updates", "Uptime checks"] },
+  { name: "Plus", from: 65, includes: ["Everything in Basic", "Small monthly edits", "Priority support"] },
 ]
 const specTerms = [
   "The homepage mockup is free. No payment until you approve it.",
@@ -59,7 +58,7 @@ describe("UK pricing data matches the spec", () => {
     expect(ukCustomProject).toEqual({ name: "Custom projects", from: 1500, note: "quoted after a complete discussion of your project" })
   })
 
-  it("has the three monthly care plans", () => {
+  it("has the two monthly care plans", () => {
     expect(ukCarePlans.map((p) => ({ name: p.name, from: p.from, includes: p.includes }))).toEqual(specCare)
     expect(ukCarePlans.every((p) => p.unit === "monthly" && !p.isFrom)).toBe(true)
     expect(ukCareNote).toContain("Annual payment discounts are available.")
@@ -74,11 +73,11 @@ describe("UK pricing data matches the spec", () => {
   })
 
   it("maps each service to its 'from' price", () => {
-    expect(ukServiceFrom("websites")).toBe("From £595")
-    expect(ukServiceFrom("shopify")).toBe("From £1,495")
-    expect(ukServiceFrom("integrations")).toBe("From £195")
-    expect(ukServiceFrom("ai-automation")).toBe("From £395")
-    expect(ukServiceFrom("care-plans")).toBe("From £29/month")
+    expect(ukServiceFrom("websites")).toBe("From £495")
+    expect(ukServiceFrom("shopify")).toBe("From £999")
+    expect(ukServiceFrom("integrations")).toBe("From £119")
+    expect(ukServiceFrom("ai-automation")).toBe("From £199")
+    expect(ukServiceFrom("care-plans")).toBe("From £35/month")
   })
 
   it("keeps the launch offer off", () => {
@@ -122,11 +121,11 @@ describe("AI chat and /llms.txt read the same UK data", () => {
   it("the UK allowed-price set matches the data and the safety check accepts it", () => {
     const allowed = allowedPrices(defaultPricing)
     expect([...allowed.GBP].sort((a, b) => a - b)).toEqual([...ukAllowedPrices()].sort((a, b) => a - b))
-    expect(extractMoney("Starter is from £595 and Shopify from £1,495.")).toEqual([
-      { currency: "GBP", amount: 595 },
-      { currency: "GBP", amount: 1495 },
+    expect(extractMoney("Starter is from £495 and Shopify from £999.")).toEqual([
+      { currency: "GBP", amount: 495 },
+      { currency: "GBP", amount: 999 },
     ])
-    expect(isReplySafe("The Starter plan is from £595.", allowed, facts)).toBe(true)
+    expect(isReplySafe("The Starter plan is from £495.", allowed, facts)).toBe(true)
     expect(isReplySafe("The Starter plan is from £300.", allowed, facts)).toBe(false)
   })
 })

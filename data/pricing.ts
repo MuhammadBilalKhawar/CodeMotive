@@ -2,8 +2,7 @@
 // used as-is when MONGODB_URI is not set. Once the database is connected,
 // edit prices in /admin/pricing instead of here.
 //
-// TODO(Bilal): every number below is the PLACEHOLDER from the implementation
-// plan. Confirm or replace each one before launch; do not publish unconfirmed.
+// Prices agreed by the co-founders on 16 December 2026.
 
 import type { Currency, PricingContent, PricingPackage, PricingSettings } from "@/lib/content-schema"
 
@@ -20,7 +19,7 @@ export const defaultPackages: PricingPackage[] = [
     id: "starter",
     name: "Starter Website",
     audience: "Small businesses that need a professional site, fast.",
-    priceFrom: { PKR: 35000, USD: 299 },
+    priceFrom: { PKR: 40000, USD: 599 },
     unit: "one-time",
     features: [
       "Up to 5 pages",
@@ -38,7 +37,7 @@ export const defaultPackages: PricingPackage[] = [
     id: "business",
     name: "Business Website",
     audience: "Growing businesses that want more pages, a blog and bookings.",
-    priceFrom: { PKR: 75000, USD: 699 },
+    priceFrom: { PKR: 85000, USD: 999 },
     unit: "one-time",
     popular: true,
     features: [
@@ -57,7 +56,7 @@ export const defaultPackages: PricingPackage[] = [
     id: "shopify",
     name: "Shopify Store",
     audience: "Shops and brands ready to sell online.",
-    priceFrom: { PKR: 90000, USD: 899 },
+    priceFrom: { PKR: 140000, USD: 1099 },
     unit: "one-time",
     features: [
       "Store setup and theme customisation",
@@ -75,7 +74,6 @@ export const defaultPackages: PricingPackage[] = [
     id: "integrations",
     name: "Integrations",
     audience: "Connect your site to the tools you already use.",
-    // TODO(Bilal): confirm the PKR prices of integrations and the AI assistant (set at roughly PKR 100 per $1).
     priceFrom: { PKR: 15000, USD: 149 },
     unit: "one-time",
     features: [
@@ -106,7 +104,6 @@ export const defaultPackages: PricingPackage[] = [
     notIncluded: ["AI provider and automation tool subscriptions"],
   },
   {
-    // TODO(Bilal): confirm the PKR prices of the three monthly plans (set at roughly PKR 100 per $1).
     id: "hosting",
     name: "Hosting only",
     audience: "First year included with every website we build.",
@@ -121,7 +118,7 @@ export const defaultPackages: PricingPackage[] = [
     id: "care-basic",
     name: "Care Basic",
     audience: "Keep your site online, safe and up to date.",
-    priceFrom: { PKR: 4000, USD: 39 },
+    priceFrom: { PKR: 5000, USD: 45 },
     unit: "monthly",
     features: ["Everything in Hosting only", "Security and software updates", "A monthly check of your site"],
     deliveryDays: null,
@@ -132,7 +129,7 @@ export const defaultPackages: PricingPackage[] = [
     id: "care-plus",
     name: "Care Plus",
     audience: "For businesses that update their site often.",
-    priceFrom: { PKR: 8000, USD: 79 },
+    priceFrom: { PKR: 12000, USD: 89 },
     unit: "monthly",
     features: ["Everything in Basic", "4 small edits a month", "Priority support"],
     deliveryDays: null,
@@ -182,9 +179,8 @@ export function formatPrice(amount: number, currency: Currency) {
 }
 
 // Add-on prices, shown under the build packages.
-// TODO(Bilal): confirm the PKR amounts (set at roughly PKR 100 per $1).
 export const extraPrices = {
-  page: { PKR: 4000, USD: 40 },
+  page: { PKR: 3000, USD: 45 },
   product: { PKR: 100, USD: 1 },
 } satisfies Record<string, Record<Currency, number>>
 
