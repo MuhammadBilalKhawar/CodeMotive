@@ -31,13 +31,13 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 }
 
 // The page HTML is the same for every visitor, so quote every market:
-// GBP from the UK price list, PKR and USD from the live pricing data.
+// GBP from the UK price list, PKR and USD (the US and elsewhere) from the live pricing data.
 function priceText(pkg: PricingPackage | undefined, ukPlanId: string) {
   const uk = ukOfferFor(ukPlanId)
   const parts = [
     uk && `${formatGbp(uk.from)} in the UK`,
     pkg?.priceFrom.PKR != null && `${formatPrice(pkg.priceFrom.PKR, "PKR")} in Pakistan`,
-    pkg?.priceFrom.USD != null && `${formatPrice(pkg.priceFrom.USD, "USD")} elsewhere`,
+    pkg?.priceFrom.USD != null && `${formatPrice(pkg.priceFrom.USD, "USD")} in the US and elsewhere`,
   ].filter((part): part is string => Boolean(part))
   if (parts.length === 0) return pkg ? "a fixed custom quote" : "a fixed quote"
   if (parts.length === 1) return parts[0]

@@ -6,6 +6,7 @@ import { testimonials } from "@/data/testimonials"
 import { deliveryPromise } from "@/data/faq"
 import { posts } from "@/data/blog"
 import { formatGbp, ukOfferFor } from "@/data/pricing-uk"
+import { defaultPackages, findPackage, formatPrice } from "@/data/pricing"
 import type {
   AiSettings,
   FaqContent,
@@ -23,6 +24,7 @@ import type {
 // the original code files, so turning on the CMS changes nothing visible.
 
 const ukFrom = (id: string) => formatGbp(ukOfferFor(id)?.from ?? 0)
+const usdFrom = (id: string) => formatPrice(findPackage(defaultPackages, id)?.priceFrom.USD ?? 0, "USD")
 
 const socialUrl = (name: string) => siteConfig.social.find((s) => s.name === name)?.url ?? ""
 
@@ -43,7 +45,7 @@ export const defaultSite: SiteContent = {
 // is skipped when an editable card already links to the same page.
 export const extraAudiences: HomeContent["audiences"] = [
   {
-    title: "Physiotherapy clinics",
+    title: "Physio & physical therapy",
     text: "Treatment pages, prices and online booking through Cliniko, Jane, TM3 or Fresha.",
     href: "/industries/physiotherapy",
   },
@@ -59,7 +61,7 @@ export const defaultHome: HomeContent = {
     title: "Websites, online stores and automations that",
     titleAccent: "bring you customers.",
     subline:
-      "We build fast business websites, Shopify stores and AI-powered tools for businesses in Pakistan and worldwide. Fixed price, clear timeline.",
+      "We build fast business websites, Shopify stores and AI-powered tools for businesses in the UK, the US, Pakistan and worldwide. Fixed price, clear timeline.",
     chips: ["Fixed quote before we start", deliveryPromise, "WhatsApp, maps and booking built in", "Mobile-first and fast"],
     trust: ["Based in Lahore", "Working with clients locally and internationally", "Reply within 24 hours"],
   },
@@ -168,13 +170,13 @@ export const defaultSeo: SeoContent = {
       path: "/",
       title: "Website & Shopify Development in Lahore",
       description:
-        "Website and Shopify store development in Lahore for businesses in the UK, Pakistan and worldwide, plus integrations, AI chatbots and care plans.",
+        "Website and Shopify store development in Lahore for businesses in the UK, the US, Pakistan and worldwide, plus integrations, AI chatbots and care plans.",
     },
     {
       path: "/services",
       title: "Web Design, Shopify & AI Automation Services",
       description:
-        "Business websites, Shopify stores, integrations, AI chatbots and monthly care plans for businesses in the UK, Pakistan and worldwide. Fixed quotes.",
+        "Business websites, Shopify stores, integrations, AI chatbots and care plans for businesses in the UK, the US, Pakistan and worldwide. Fixed quotes.",
     },
     {
       path: "/pricing",
@@ -187,6 +189,12 @@ export const defaultSeo: SeoContent = {
       title: "Website Prices for UK Businesses (GBP)",
       description:
         `UK website prices in pounds: Starter from ${ukFrom("starter")}, Business from ${ukFrom("business")}, Shopify stores from ${ukFrom("shopify")} and care plans from ${ukFrom("care-basic")} a month. Free homepage mockup first.`,
+    },
+    {
+      path: "/pricing/us",
+      title: "Website Prices for US Businesses (USD)",
+      description:
+        `US website prices in dollars: Starter from ${usdFrom("starter")}, Business from ${usdFrom("business")}, Shopify from ${usdFrom("shopify")} and care plans from ${usdFrom("care-basic")} a month. Free homepage mockup first.`,
     },
     {
       path: "/industries",
@@ -204,7 +212,7 @@ export const defaultSeo: SeoContent = {
       path: "/about",
       title: "About Us: Web Developers in Lahore",
       description:
-        "Meet the founders of CodeMotive, a Lahore web development firm building websites, Shopify stores and automations for businesses in Pakistan and worldwide.",
+        "Meet the founders of CodeMotive, a Lahore web firm building websites, Shopify stores and automations for businesses in the UK, the US and Pakistan.",
     },
     {
       path: "/contact",

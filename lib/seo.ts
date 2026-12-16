@@ -10,9 +10,9 @@ import { ukCarePlans, ukExtras, ukOfferFor, ukPlans } from "@/data/pricing-uk"
 
 export const organizationId = `${siteConfig.url}/#organization`
 
-// Where we take clients, for structured data. The UK comes first: it is the
-// main market for new clients.
-export const areaServed = ["United Kingdom", "Pakistan", "Worldwide"]
+// Where we take clients, for structured data. The UK and the US come first:
+// they are the main markets for new clients.
+export const areaServed = ["United Kingdom", "United States", "Pakistan", "Worldwide"]
 export const absoluteUrl = (path: string) => `${siteConfig.url}${path === "/" ? "" : path}`
 
 type PageMetaInput = {
@@ -45,7 +45,7 @@ export function pageMetadata({ title, description, path, noIndex, type = "websit
       type,
       siteName: siteConfig.name,
       locale: "en_GB",
-      alternateLocale: ["en_PK"],
+      alternateLocale: ["en_US", "en_PK"],
       images: [shareImage],
     },
     twitter: { card: "summary_large_image", title: fullTitle, description, images: [shareImage.url] },
@@ -100,6 +100,8 @@ function offerJson({ name, packageId, amount, currency, monthly }: OfferPrice) {
     name,
     url: absoluteUrl(`/contact?package=${packageId}`),
     ...(currency === "GBP" && { areaServed: "United Kingdom" }),
+    ...(currency === "USD" && { areaServed: ["United States", "Worldwide"] }),
+    ...(currency === "PKR" && { areaServed: "Pakistan" }),
     priceSpecification: {
       "@type": "PriceSpecification",
       minPrice: amount,
@@ -135,6 +137,22 @@ export function ukOfferCatalogJsonLd(path: string) {
       ...offerJson({ name: o.name, packageId: o.contactPackage, amount: o.from, currency: "GBP", monthly: o.unit === "monthly" }),
       seller: { "@id": organizationId },
     })),
+  }
+}
+
+// Every package with a USD "from" price, for the US pricing page.
+export function usOfferCatalogJsonLd(path: string, packages: PricingPackage[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    name: `${siteConfig.name} US prices`,
+    url: absoluteUrl(path),
+    itemListElement: packages
+      .filter((pkg) => pkg.priceFrom.USD !== null)
+      .map((pkg) => ({
+        ...offerJson({ name: pkg.name, packageId: pkg.id, amount: pkg.priceFrom.USD!, currency: "USD", monthly: pkg.unit === "monthly" }),
+        seller: { "@id": organizationId },
+      })),
   }
 }
 

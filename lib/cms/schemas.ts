@@ -103,7 +103,7 @@ export const testimonialsSchema = z
 
 export const faqContentSchema = z.object({ general: z.array(faq).max(12), pricing: z.array(faq).max(12) })
 
-export const seoPaths = ["/", "/services", "/pricing", "/pricing/uk", "/industries", "/work", "/about", "/contact", "/blog"] as const
+export const seoPaths = ["/", "/services", "/pricing", "/pricing/uk", "/pricing/us", "/industries", "/work", "/about", "/contact", "/blog"] as const
 export const seoSchema = z.object({
   pages: z.array(z.object({ path: z.enum(seoPaths), title: text(47), description: text(155) })),
 })

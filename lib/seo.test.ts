@@ -3,13 +3,21 @@ import { defaultPricing } from "@/data/pricing"
 import { industries } from "@/data/industries"
 import { ukCarePlans, ukExtras, ukOfferFor, ukPlans } from "@/data/pricing-uk"
 import { extraAudiences } from "@/lib/cms/defaults"
-import { areaServed, serviceJsonLd, ukOfferCatalogJsonLd } from "@/lib/seo"
+import { areaServed, serviceJsonLd, ukOfferCatalogJsonLd, usOfferCatalogJsonLd } from "@/lib/seo"
 
 type Offer = { priceSpecification: { minPrice: number; priceCurrency: string } }
 
 describe("UK signals in structured data", () => {
-  it("names the UK in areaServed", () => {
+  it("names the UK and the US in areaServed", () => {
     expect(areaServed).toContain("United Kingdom")
+    expect(areaServed).toContain("United States")
+  })
+
+  it("lists every USD price in the US pricing catalog", () => {
+    const withUsd = defaultPricing.packages.filter((p) => p.priceFrom.USD !== null)
+    const items = usOfferCatalogJsonLd("/pricing/us", defaultPricing.packages).itemListElement as Offer[]
+    expect(items.map((o) => o.priceSpecification.minPrice)).toEqual(withUsd.map((p) => p.priceFrom.USD))
+    expect(items.every((o) => o.priceSpecification.priceCurrency === "USD")).toBe(true)
   })
 
   it("adds a GBP offer next to PKR and USD when a UK plan matches", () => {
@@ -35,6 +43,13 @@ describe("industry pages", () => {
     expect(physio!.faqs.map((f) => f.answer).join(" ")).toContain(`£${ukOfferFor("business")!.from}`)
     expect(physio!.metaTitle.length).toBeLessThanOrEqual(47)
     expect(physio!.metaDescription.length).toBeLessThanOrEqual(155)
+  })
+
+  it("quotes US prices on the physio and bakery pages", () => {
+    const usd = (id: string) => `$${defaultPricing.packages.find((p) => p.id === id)!.priceFrom.USD!.toLocaleString("en-US")}`
+    const answers = (slug: string) => industries.find((i) => i.slug === slug)!.faqs.map((f) => f.answer).join(" ")
+    expect(answers("physiotherapy")).toContain(usd("business"))
+    expect(answers("bakeries")).toContain(usd("starter"))
   })
 
   it("has a bakeries page priced on the UK online ordering plan", () => {
