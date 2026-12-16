@@ -32,8 +32,8 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
 
 // The page HTML is the same for every visitor, so quote every market:
 // GBP from the UK price list, PKR and USD from the live pricing data.
-function priceText(pkg: PricingPackage | undefined, packageId: string) {
-  const uk = ukOfferFor(packageId)
+function priceText(pkg: PricingPackage | undefined, ukPlanId: string) {
+  const uk = ukOfferFor(ukPlanId)
   const parts = [
     uk && `${formatGbp(uk.from)} in the UK`,
     pkg?.priceFrom.PKR != null && `${formatPrice(pkg.priceFrom.PKR, "PKR")} in Pakistan`,
@@ -49,7 +49,7 @@ export default async function IndustryPage({ params }: Props) {
   if (!industry) notFound()
 
   const [{ packages }, projects] = await Promise.all([getPricing(), getProjects()])
-  const intro = industry.intro.replace("{price}", priceText(findPackage(packages, industry.packageId), industry.packageId))
+  const intro = industry.intro.replace("{price}", priceText(findPackage(packages, industry.packageId), industry.ukPlanId ?? industry.packageId))
   const services = await getServices()
   const related = industry.serviceSlugs.map((slug) => services.find((s) => s.slug === slug)).filter((s) => s !== undefined)
   const examples = visibleProjects(projects).filter((p) =>

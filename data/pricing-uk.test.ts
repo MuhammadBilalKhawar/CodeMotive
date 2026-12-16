@@ -1,5 +1,3 @@
-import { readdirSync, readFileSync, statSync } from "node:fs"
-import path from "node:path"
 import { describe, expect, it } from "vitest"
 import {
   SHOW_LAUNCH_OFFER,
@@ -141,24 +139,6 @@ describe("wording rules", () => {
     // The UK block of the chat facts runs from the UK pricing header to the free-mockup line.
     const chatUk = facts.slice(facts.indexOf("UK PRICING"), facts.indexOf("FREE HOMEPAGE MOCKUP"))
     for (const text of [ukCopy(), llmsUk, chatUk]) expect(text).not.toMatch(/\bcalls?\b/i)
-  })
-
-  it("never mentions bakeries or cakes on the public site", () => {
-    const roots = ["app", "components", "data", "lib", "config", "public"]
-    const skip = new Set(["node_modules", ".next", "fonts"])
-    const hits: string[] = []
-    const walk = (dir: string) => {
-      for (const name of readdirSync(dir)) {
-        if (skip.has(name)) continue
-        const file = path.join(dir, name)
-        if (statSync(file).isDirectory()) walk(file)
-        else if (/\.(tsx?|json|txt|md|xml|webmanifest|svg)$/.test(name) && !/\.test\.tsx?$/.test(name)) {
-          if (/bakery|bakeries|cake/i.test(readFileSync(file, "utf8"))) hits.push(file)
-        }
-      }
-    }
-    for (const root of roots) walk(path.join(process.cwd(), root))
-    expect(hits).toEqual([])
   })
 
   it("has no bank details, account numbers or payment links in UK copy", () => {

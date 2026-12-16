@@ -11,7 +11,7 @@ export type Industry = {
   name: string
   // Label for cards and breadcrumbs.
   short: string
-  icon: "restaurant" | "salon" | "clinic" | "retail" | "home" | "physio"
+  icon: "restaurant" | "salon" | "clinic" | "retail" | "home" | "physio" | "bakery"
   // Answer-first opening an AI assistant can quote. "{price}" is replaced with
   // the starting price for `packageId` in GBP, PKR and USD.
   intro: string
@@ -20,6 +20,8 @@ export type Industry = {
   // Services that fit, best first (slugs from data/services.ts).
   serviceSlugs: string[]
   packageId: string
+  // UK plan to quote when it differs from `packageId` (ids from data/pricing-uk.ts).
+  ukPlanId?: string
   // Projects whose industry contains one of these words are shown as examples.
   projectIndustries: string[]
   faqs: FaqItem[]
@@ -55,6 +57,37 @@ export const industries: Industry[] = [
     ],
     metaTitle: "Restaurant & Cafe Website Design",
     metaDescription: "Restaurant and cafe websites with your menu, WhatsApp ordering, location, hours and table booking. Fast on mobile. Fixed quote before we start.",
+  },
+  {
+    slug: "bakeries",
+    name: "Websites for Bakeries & Cake Makers",
+    short: "Bakeries & cakes",
+    icon: "bakery",
+    intro:
+      "CodeMotive builds websites for bakeries and cake makers, with a cake order form, collection slots, a gallery of your bakes and allergen information, so customers can order a celebration cake without a long DM thread. Bakery websites start from {price}.",
+    problem:
+      "Custom cake orders usually arrive as Instagram DMs: size, flavour, date and message come in one question at a time, and an order can get lost between posts while you're busy baking.",
+    needs: [
+      { title: "A cake order form", text: "Asks for size, flavour, date, message and a photo of the design up front, so you can price the order straight away." },
+      { title: "Collection and delivery slots", text: "Customers choose a collection day and time from the slots you set, or ask for delivery where you offer it." },
+      { title: "A gallery of your bakes", text: "Cakes, cupcakes and bakes in a gallery, compressed so the photos load fast on phones." },
+      { title: "Allergen information", text: "Allergens listed for each product, so customers can check before they order. You give us the details and we present them clearly." },
+      { title: "Linked to Instagram", text: "Your latest posts on the site, and your Instagram bio linking straight to the order form." },
+      { title: "Found on Google", text: "Opening hours, a map and your Google Business Profile linked to the site, for searches such as cake shop near me." },
+    ],
+    serviceSlugs: ["websites", "integrations", "care-plans"],
+    packageId: "starter",
+    ukPlanId: "ordering",
+    projectIndustries: ["bakery", "cake", "patisserie"],
+    faqs: [
+      { question: "Can customers pay a deposit when they order?", answer: "Yes. A deposit or full payment can be taken through a payment link or a checkout, depending on your payment provider. We confirm which works for you in your quote." },
+      { question: "Can I stop orders on days I'm fully booked?", answer: "Yes. We set the order form up so you can mark days as fully booked, and customers only see the days you can still take." },
+      { question: "Can you show allergen information?", answer: "Yes. Each product can list its allergens. You give us the information and we present it clearly on the page." },
+      { question: "I take orders on Instagram already. Why add a website?", answer: "A website shows up on Google, takes orders while you're baking, and asks every question up front. Your Instagram bio can link straight to the order form." },
+      { question: "How much does a bakery website cost in the UK?", answer: `UK bakery websites with an order form start from ${ukFrom("ordering")} on our Online Ordering Site package. You get a fixed quote in pounds before any work starts, and the homepage mockup is free.` },
+    ],
+    metaTitle: "Bakery & Cake Maker Website Design",
+    metaDescription: `Websites for bakeries and cake makers: cake order form, collection slots, gallery, allergen info and Instagram. UK sites from ${ukFrom("ordering")}. Fixed quote.`,
   },
   {
     slug: "salons",

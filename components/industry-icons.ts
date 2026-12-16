@@ -1,4 +1,4 @@
-import { Activity, HeartPulse, Scissors, ShoppingBag, UtensilsCrossed, Wrench } from "lucide-react"
+import { Activity, CakeSlice, HeartPulse, Scissors, ShoppingBag, UtensilsCrossed, Wrench } from "lucide-react"
 import type { Industry } from "@/data/industries"
 
 export const industryIcons: Record<Industry["icon"], typeof Wrench> = {
@@ -8,4 +8,5 @@ export const industryIcons: Record<Industry["icon"], typeof Wrench> = {
   retail: ShoppingBag,
   home: Wrench,
   physio: Activity,
+  bakery: CakeSlice,
 }

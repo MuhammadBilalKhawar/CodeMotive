@@ -47,6 +47,11 @@ export const extraAudiences: HomeContent["audiences"] = [
     text: "Treatment pages, prices and online booking through Cliniko, Jane, TM3 or Fresha.",
     href: "/industries/physiotherapy",
   },
+  {
+    title: "Bakeries & cake makers",
+    text: "A cake order form, collection slots, a gallery of your bakes and allergen details.",
+    href: "/industries/bakeries",
+  },
 ]
 
 export const defaultHome: HomeContent = {
@@ -187,7 +192,7 @@ export const defaultSeo: SeoContent = {
       path: "/industries",
       title: "Websites by Industry",
       description:
-        "Websites and online stores for restaurants, salons, clinics, physio clinics, clothing brands and home services, with the features each one needs.",
+        "Websites and online stores for restaurants, bakeries, salons, clinics, physio clinics, clothing brands and home services, with the features each one needs.",
     },
     {
       path: "/work",

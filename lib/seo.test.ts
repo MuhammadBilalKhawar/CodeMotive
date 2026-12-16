@@ -37,6 +37,15 @@ describe("industry pages", () => {
     expect(physio!.metaDescription.length).toBeLessThanOrEqual(155)
   })
 
+  it("has a bakeries page priced on the UK online ordering plan", () => {
+    const bakery = industries.find((i) => i.slug === "bakeries")
+    expect(bakery).toBeDefined()
+    expect(bakery!.ukPlanId).toBe("ordering")
+    expect(bakery!.faqs.map((f) => f.answer).join(" ")).toContain(`£${ukOfferFor("ordering")!.from}`)
+    expect(bakery!.metaTitle.length).toBeLessThanOrEqual(47)
+    expect(bakery!.metaDescription.length).toBeLessThanOrEqual(155)
+  })
+
   it("links the extra homepage cards to real industry pages", () => {
     for (const card of extraAudiences) {
       expect(industries.map((i) => `/industries/${i.slug}`)).toContain(card.href)
