@@ -47,7 +47,7 @@ test("UK pricing page shows every plan, extra, care plan and term", async ({ pag
 test("UK pricing page hides the PKR/USD-only boxes, other delivery rows, and the word 'call'", async ({ page }) => {
   await useMarket(page, "GBP")
   await page.goto("/pricing")
-  await expect(page.getByText("from £595").first()).toBeVisible()
+  await expect(page.getByText("from £495").first()).toBeVisible()
   const text = await mainText(page)
 
   for (const gone of ["Payoneer or bank transfer", "first year of hosting", "No lock-in", "Refunds:", "Revisions", "bakery", "cake", "Launch offer", "$"]) {
@@ -65,7 +65,7 @@ test("USD and PKR views are unchanged and show no pounds", async ({ page }) => {
     const text = await mainText(page)
     expect(text).not.toContain("£")
     expect(text).toContain("Starter Website")
-    expect(text).toContain(market === "USD" ? "$299" : "PKR 35,000")
+    expect(text).toContain(market === "USD" ? "$599" : "PKR 40,000")
     expect(text).toContain("Payoneer or bank transfer")
   }
 })
@@ -75,14 +75,14 @@ test("GB visitors start on GBP, and the switch stays visible and usable", async 
   await page.goto("/pricing")
   const uk = page.getByRole("button", { name: "United Kingdom (GBP)" })
   await expect(uk).toHaveAttribute("aria-pressed", "true")
-  await expect(page.getByText("from £595").first()).toBeVisible()
+  await expect(page.getByText("from £495").first()).toBeVisible()
 
   await page.getByRole("button", { name: "International (USD)" }).click()
   await expect(page.getByText("$299").first()).toBeVisible()
   await uk.focus()
   await page.keyboard.press("Enter")
   await expect(uk).toHaveAttribute("aria-pressed", "true")
-  await expect(page.getByText("from £595").first()).toBeVisible()
+  await expect(page.getByText("from £495").first()).toBeVisible()
 })
 
 test("home page, service cards and service pages use the UK prices", async ({ page }) => {
@@ -93,11 +93,11 @@ test("home page, service cards and service pages use the UK prices", async ({ pa
 
   await page.goto("/services")
   const text = await mainText(page)
-  for (const from of ["From £595", "From £1,495", "From £195", "From £395", "From £29/month"]) expect(text, from).toContain(from)
+  for (const from of ["From £495", "From £999", "From £119", "From £199", "From £35/month"]) expect(text, from).toContain(from)
   expect(text).not.toContain("$")
 
   await page.goto("/services/care-plans")
-  await expect(page.getByText("From £29/month").first()).toBeVisible()
+  await expect(page.getByText("From £35/month").first()).toBeVisible()
   for (const care of ukCarePlans) await expect(page.locator("article").filter({ has: page.getByRole("heading", { name: care.name, exact: true }) })).toContainText(`£${care.from}/month`)
   expect(await mainText(page)).not.toContain("Timeline")
 })
@@ -117,7 +117,7 @@ for (const width of [360, 768, 1280]) {
     await useMarket(page, "GBP")
     for (const url of ["/pricing", "/"]) {
       await page.goto(url)
-      await expect(page.getByText("from £595").first()).toBeVisible()
+      await expect(page.getByText("from £495").first()).toBeVisible()
       expect(await page.evaluate(() => document.documentElement.scrollWidth <= document.documentElement.clientWidth)).toBe(true)
     }
   })

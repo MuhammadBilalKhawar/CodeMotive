@@ -39,7 +39,7 @@ afterEach(() => {
 
 describe("knowledge block", () => {
   it("contains the published Shopify starting prices", () => {
-    expect(facts).toContain("Shopify Store: starting from PKR 90,000 / $899")
+    expect(facts).toContain("Shopify Store: starting from PKR 140,000 / $1,099")
   })
   it("says plainly that native mobile apps aren't offered", () => {
     expect(facts).toContain("NOT OFFERED RIGHT NOW: Native mobile apps")
@@ -60,11 +60,11 @@ describe("generateReply", () => {
   it("answers 'how much is a Shopify store?' with the published starting price", async () => {
     vi.stubEnv("GROQ_API_KEY", "test-key")
     mockGroq(
-      "Thanks Ali! A Shopify store with us starts from PKR 90,000, including store setup, theme, up to 30 products and payments. Most stores launch in 2 to 4 weeks. Bilal will email you within 24 hours with next steps.",
+      "Thanks Ali! A Shopify store with us starts from PKR 140,000, including store setup, theme, up to 30 products and payments. Most stores launch in 2 to 4 weeks. Bilal will email you within 24 hours with next steps.",
     )
     const result = await generateReply(request("How much is a Shopify store?"), context)
     expect(result.source).toBe("groq")
-    expect(result.reply).toContain("PKR 90,000")
+    expect(result.reply).toContain("PKR 140,000")
   })
 
   it("falls back to the template when the AI invents a price", async () => {

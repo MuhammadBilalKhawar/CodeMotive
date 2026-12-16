@@ -181,7 +181,7 @@ export function UkPricingSections() {
 
       <Section>
         <SectionHeading eyebrow="Care plans" title="Monthly" accent="care plans" intro={ukCareNote} />
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8 md:gap-6 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-8 md:gap-6 items-stretch max-w-4xl mx-auto">
           {ukCarePlans.map((plan) => (
             <UkOfferCard key={plan.id} offer={plan} />
           ))}
