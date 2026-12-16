@@ -14,6 +14,8 @@ import { absoluteUrl } from "@/lib/seo"
 const PRIVACY_UPDATED = new Date("2026-10-28")
 const TERMS_UPDATED = new Date("2026-10-24")
 const SITE_UPDATED = new Date("2026-10-25")
+// UK prices live in code (data/pricing-uk.ts), not the admin.
+const UK_PRICING_UPDATED = new Date("2026-12-16")
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   let updated: Record<string, Date> = {}
@@ -38,6 +40,7 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
     page("/services", pricingDate, 0.9),
     ...services.map((s) => page(`/services/${s.slug}`, latest(pricingDate, projectsDate), 0.9)),
     page("/pricing", pricingDate, 0.9),
+    page("/pricing/uk", UK_PRICING_UPDATED, 0.8),
     page("/industries", SITE_UPDATED, 0.7),
     ...industries.map((i) => page(`/industries/${i.slug}`, latest(pricingDate, projectsDate), 0.8)),
     page("/work", projectsDate, 0.7),

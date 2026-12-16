@@ -1,4 +1,8 @@
 import type { FaqItem } from "@/data/faq"
+import { extraPagePrice, formatGbp, ukOfferFor } from "@/data/pricing-uk"
+
+// UK "from" price for a plan, for the few industry texts written for UK clinics.
+const ukFrom = (id: string) => formatGbp(ukOfferFor(id)?.from ?? 0)
 
 // Industry pages (/industries/[slug]). Each one is written for that business
 // type; prices come from the live pricing data through `packageId`.
@@ -7,9 +11,9 @@ export type Industry = {
   name: string
   // Label for cards and breadcrumbs.
   short: string
-  icon: "restaurant" | "salon" | "clinic" | "retail" | "home"
+  icon: "restaurant" | "salon" | "clinic" | "retail" | "home" | "physio"
   // Answer-first opening an AI assistant can quote. "{price}" is replaced with
-  // the live starting price for `packageId`.
+  // the starting price for `packageId` in GBP, PKR and USD.
   intro: string
   problem: string
   needs: { title: string; text: string }[]
@@ -107,6 +111,36 @@ export const industries: Industry[] = [
     ],
     metaTitle: "Clinic & Doctor Website Design",
     metaDescription: "Clinic websites with doctor profiles, timings, online appointments, maps and WhatsApp. Mobile-first and careful with patient data. Fixed quote.",
+  },
+  {
+    slug: "physiotherapy",
+    name: "Websites for Physiotherapy Clinics",
+    short: "Physiotherapy clinics",
+    icon: "physio",
+    intro:
+      "CodeMotive builds websites for independent physiotherapy clinics, with a page for each treatment, your prices and a Book now button that opens your Cliniko, Jane, TM3 or Fresha booking page, so patients can book an assessment online. Physio clinic websites start from {price}.",
+    problem:
+      "Most people with back, knee or sports injuries look for a physio on their phone and book the first clinic that shows its prices and a free slot. If your site is out of date, or booking only works by phone during clinic hours, they book somewhere else.",
+    needs: [
+      { title: "Online booking you already use", text: "A Book now button on every page opens your Cliniko, Jane, TM3 or Fresha booking page, or embeds it where your system allows. Your diary stays where it is." },
+      { title: "A page for each treatment", text: "Back and neck pain, sports injuries, post-surgery rehab, sports massage: one page each, so people searching for that problem find you." },
+      { title: "Prices and insurers up front", text: "Assessment and follow-up prices, plus the private medical insurers you're registered with, written from the details you send us." },
+      { title: "Your physios and qualifications", text: "Profiles with HCPC registration, CSP membership and specialist areas, from the details you provide." },
+      { title: "Careful with patient data", text: "Website forms ask only for contact details and a preferred time. Clinical notes stay in your practice software, not on the website." },
+      { title: "Reviews and Google Business Profile", text: "Your Google reviews and listing linked to the site, which helps in local searches such as physio near me." },
+    ],
+    serviceSlugs: ["websites", "integrations", "care-plans"],
+    packageId: "business",
+    projectIndustries: ["physio"],
+    faqs: [
+      { question: "Can you link my website to Cliniko, Jane or TM3?", answer: "Yes. We add your existing online booking page to the site, as a Book now button or embedded where your system allows it. Your diary and patient records stay in your practice software." },
+      { question: "How much does a physiotherapy clinic website cost in the UK?", answer: `UK clinic websites with online booking start from ${ukFrom("business")} on our Business package, with extra pages at ${formatGbp(extraPagePrice)} each. You get a fixed quote in pounds before any work starts, and the homepage mockup is free.` },
+      { question: "Who writes the treatment pages?", answer: "You tell us which treatments you offer and how you work, and we write and structure the pages for you to check. Nothing about treatments or outcomes goes live until you approve it." },
+      { question: "Can patients see prices and insurers before they book?", answer: "Yes. We list your assessment and follow-up prices and the insurers you're registered with, so patients know what to expect before they book." },
+      { question: "How is patient data handled?", answer: "The website collects only contact details and booking preferences. Clinical notes and medical history stay in your practice software, which is built for that." },
+    ],
+    metaTitle: "Physiotherapy Clinic Website Design (UK)",
+    metaDescription: `Websites for independent UK physio clinics: treatment pages, prices, insurers and online booking via Cliniko, Jane, TM3 or Fresha. From ${ukFrom("business")}.`,
   },
   {
     slug: "retail",

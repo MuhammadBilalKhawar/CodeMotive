@@ -5,6 +5,7 @@ import { founders } from "@/data/founders"
 import { testimonials } from "@/data/testimonials"
 import { deliveryPromise } from "@/data/faq"
 import { posts } from "@/data/blog"
+import { formatGbp, ukOfferFor } from "@/data/pricing-uk"
 import type {
   AiSettings,
   FaqContent,
@@ -21,6 +22,8 @@ import type {
 // What the website shows until something is saved in the admin. Taken from
 // the original code files, so turning on the CMS changes nothing visible.
 
+const ukFrom = (id: string) => formatGbp(ukOfferFor(id)?.from ?? 0)
+
 const socialUrl = (name: string) => siteConfig.social.find((s) => s.name === name)?.url ?? ""
 
 export const defaultSite: SiteContent = {
@@ -34,6 +37,17 @@ export const defaultSite: SiteContent = {
   deliveryPromise,
   mockupDays: 3,
 }
+
+// "Who it's for" cards kept in code and shown after the four editable ones,
+// for industry pages added after the homepage text was first saved. A card
+// is skipped when an editable card already links to the same page.
+export const extraAudiences: HomeContent["audiences"] = [
+  {
+    title: "Physiotherapy clinics",
+    text: "Treatment pages, prices and online booking through Cliniko, Jane, TM3 or Fresha.",
+    href: "/industries/physiotherapy",
+  },
+]
 
 export const defaultHome: HomeContent = {
   hero: {
@@ -149,25 +163,31 @@ export const defaultSeo: SeoContent = {
       path: "/",
       title: "Website & Shopify Development in Lahore",
       description:
-        "Website and Shopify store development in Lahore for businesses in Pakistan and worldwide, plus integrations, AI chatbots and care plans. Fixed quote.",
+        "Website and Shopify store development in Lahore for businesses in the UK, Pakistan and worldwide, plus integrations, AI chatbots and care plans.",
     },
     {
       path: "/services",
       title: "Web Design, Shopify & AI Automation Services",
       description:
-        "Business websites, Shopify stores, integrations, AI chatbots and monthly care plans for businesses in Pakistan and worldwide. Fixed quotes.",
+        "Business websites, Shopify stores, integrations, AI chatbots and monthly care plans for businesses in the UK, Pakistan and worldwide. Fixed quotes.",
     },
     {
       path: "/pricing",
       title: "Website & Shopify Store Pricing",
       description:
-        "Starting prices for business websites, Shopify stores and monthly care plans, in PKR and USD. Fixed quote before we start, no hourly billing.",
+        "Starting prices for business websites, Shopify stores and monthly care plans, in GBP, PKR and USD. Fixed quote before we start, no hourly billing.",
+    },
+    {
+      path: "/pricing/uk",
+      title: "Website Prices for UK Businesses (GBP)",
+      description:
+        `UK website prices in pounds: Starter from ${ukFrom("starter")}, Business from ${ukFrom("business")}, Shopify stores from ${ukFrom("shopify")} and care plans from ${ukFrom("care-basic")} a month. Free homepage mockup first.`,
     },
     {
       path: "/industries",
       title: "Websites by Industry",
       description:
-        "Websites and online stores built for restaurants, salons, clinics, clothing brands and home services, with the features each business needs. Fixed quotes.",
+        "Websites and online stores for restaurants, salons, clinics, physio clinics, clothing brands and home services, with the features each one needs.",
     },
     {
       path: "/work",

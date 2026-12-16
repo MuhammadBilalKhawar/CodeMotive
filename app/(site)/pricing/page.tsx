@@ -37,6 +37,11 @@ export default async function PricingPage() {
       <JsonLd data={faqJsonLd(faqs)} />
       <PageHero eyebrow="Pricing" title="Simple, upfront pricing" intro="Fixed quote before we start. No hourly billing, no hidden costs.">
         <CurrencyToggle />
+        {/* Plain link in the page HTML, so crawlers find the UK prices too. */}
+        <Link href="/pricing/uk" className="group mt-5 flex w-fit items-center gap-1.5 text-sm font-semibold text-mint underline-offset-4 hover:text-white hover:underline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-mint">
+          UK business? See every price in pounds
+          <ArrowRight className="w-4 h-4 transition-transform group-hover:translate-x-0.5" aria-hidden />
+        </Link>
       </PageHero>
 
       <MarketSwitch gbp={<UkPricingSections />}>

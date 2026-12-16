@@ -4,6 +4,7 @@ import { Check } from "lucide-react"
 import { industries } from "@/data/industries"
 import { getIndustry, getServices } from "@/lib/cms"
 import { findPackage, formatPrice } from "@/data/pricing"
+import { formatGbp, ukOfferFor } from "@/data/pricing-uk"
 import { visibleProjects } from "@/data/projects"
 import { getPricing, getProjects } from "@/lib/content"
 import { faqJsonLd, pageMetadata } from "@/lib/seo"
@@ -29,14 +30,18 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({ title: industry.metaTitle, description: industry.metaDescription, path: `/industries/${industry.slug}` })
 }
 
-// The page HTML is the same for every visitor, so quote both currencies.
-function priceText(pkg: PricingPackage | undefined) {
-  if (!pkg) return "a fixed quote"
-  const { PKR, USD } = pkg.priceFrom
-  if (PKR !== null && USD !== null) return `${formatPrice(PKR, "PKR")} in Pakistan or ${formatPrice(USD, "USD")} internationally`
-  if (PKR !== null) return formatPrice(PKR, "PKR")
-  if (USD !== null) return formatPrice(USD, "USD")
-  return "a fixed custom quote"
+// The page HTML is the same for every visitor, so quote every market:
+// GBP from the UK price list, PKR and USD from the live pricing data.
+function priceText(pkg: PricingPackage | undefined, packageId: string) {
+  const uk = ukOfferFor(packageId)
+  const parts = [
+    uk && `${formatGbp(uk.from)} in the UK`,
+    pkg?.priceFrom.PKR != null && `${formatPrice(pkg.priceFrom.PKR, "PKR")} in Pakistan`,
+    pkg?.priceFrom.USD != null && `${formatPrice(pkg.priceFrom.USD, "USD")} elsewhere`,
+  ].filter((part): part is string => Boolean(part))
+  if (parts.length === 0) return pkg ? "a fixed custom quote" : "a fixed quote"
+  if (parts.length === 1) return parts[0]
+  return `${parts.slice(0, -1).join(", ")} or ${parts[parts.length - 1]}`
 }
 
 export default async function IndustryPage({ params }: Props) {
@@ -44,7 +49,7 @@ export default async function IndustryPage({ params }: Props) {
   if (!industry) notFound()
 
   const [{ packages }, projects] = await Promise.all([getPricing(), getProjects()])
-  const intro = industry.intro.replace("{price}", priceText(findPackage(packages, industry.packageId)))
+  const intro = industry.intro.replace("{price}", priceText(findPackage(packages, industry.packageId), industry.packageId))
   const services = await getServices()
   const related = industry.serviceSlugs.map((slug) => services.find((s) => s.slug === slug)).filter((s) => s !== undefined)
   const examples = visibleProjects(projects).filter((p) =>

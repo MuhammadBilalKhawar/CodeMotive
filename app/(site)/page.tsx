@@ -5,6 +5,9 @@ import { buildPackageIds, pickPackages } from "@/data/pricing"
 import { featuredProjects } from "@/data/projects"
 import { getPricing, getProjects } from "@/lib/content"
 import { getFaqs, getHome, getServices, getSite, getTeam, seoMetadata } from "@/lib/cms"
+import { extraAudiences } from "@/lib/cms/defaults"
+import { industries } from "@/data/industries"
+import { industryIcons } from "@/components/industry-icons"
 import { Hero } from "@/components/home/hero"
 import { HowItWorks } from "@/components/home/how-it-works"
 import { Testimonials } from "@/components/home/testimonials"
@@ -21,8 +24,14 @@ import { ContactForm } from "@/components/contact-form"
 
 export const generateMetadata = () => seoMetadata("/")
 
-// One icon per audience card, in order.
+// Cards that link to an industry page use that industry's icon; any other
+// link falls back to the icon for its position.
 const audienceIcons = [UtensilsCrossed, Scissors, ShoppingBag, Wrench]
+const audienceIcon = (href: string, i: number) => {
+  const slug = href.match(/^\/industries\/([^/?#]+)/)?.[1]
+  const industry = industries.find((ind) => ind.slug === slug)
+  return industry ? industryIcons[industry.icon] : (audienceIcons[i] ?? Wrench)
+}
 
 // Bento placement for the five services (in data order).
 const bento = ["lg:col-span-2 lg:row-span-2", "lg:col-span-2", "", "", "lg:col-span-2"]
@@ -38,6 +47,7 @@ export default async function Home() {
     getFaqs().then((f) => f.general),
   ])
   const featured = featuredProjects(projects)
+  const audiences = [...home.audiences, ...extraAudiences.filter((extra) => !home.audiences.some((a) => a.href === extra.href))]
 
   return (
     <>
@@ -86,9 +96,9 @@ export default async function Home() {
 
       <Section tone="white">
         <SectionHeading eyebrow="Who it's for" title="Built for small and medium" accent="businesses" />
-        <div data-reveal-group className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-5">
-          {home.audiences.map(({ title, text, href }, i) => {
-            const Icon = audienceIcons[i] ?? Wrench
+        <div data-reveal-group className={`grid grid-cols-1 sm:grid-cols-2 gap-5 ${audiences.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+          {audiences.map(({ title, text, href }, i) => {
+            const Icon = audienceIcon(href, i)
             return (
             <Link
               key={title}
