@@ -25,7 +25,7 @@ const inter = localFont({
 })
 
 const description =
-  'Business websites, Shopify stores, integrations and AI automation for businesses in Pakistan and worldwide. Based in Lahore. Fixed quote, clear timeline.'
+  'Business websites, Shopify stores, integrations and AI automation for businesses in the UK, the US, Pakistan and worldwide. Fixed quote, clear timeline.'
 
 export const metadata: Metadata = {
   metadataBase: new URL(siteConfig.url),
@@ -42,7 +42,8 @@ export const metadata: Metadata = {
     url: siteConfig.url,
     type: 'website',
     siteName: siteConfig.name,
-    locale: 'en_PK',
+    locale: 'en_GB',
+    alternateLocale: ['en_US', 'en_PK'],
   },
   twitter: {
     card: 'summary_large_image',

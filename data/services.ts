@@ -28,7 +28,7 @@ export const services: Service[] = [
     contactLabel: "Business website",
     short: "Company sites and landing pages for restaurants, salons, clinics and service businesses.",
     intro:
-      "CodeMotive builds fast, mobile-first business websites for companies in Pakistan and worldwide. Most websites go live in 1 to 3 weeks.",
+      "CodeMotive builds fast, mobile-first business websites for companies in the UK, the US and Pakistan. Most websites go live in 1 to 3 weeks.",
     problem:
       "Customers search for you on their phone before they call. Without a clear, fast website they can't find your services, prices or location, so they pick someone else.",
     included: [
@@ -60,7 +60,7 @@ export const services: Service[] = [
     ],
     metaTitle: "Business Website Design in Lahore & Worldwide",
     metaDescription:
-      "Fast, mobile-first business websites with WhatsApp, Google Maps and basic SEO. Fixed quote, live in 1 to 3 weeks. Based in Lahore.",
+      "Fast, mobile-first websites for businesses in the UK, the US and Pakistan, with WhatsApp, Google Maps and basic SEO. Fixed quote, live in 1 to 3 weeks.",
   },
   {
     slug: "shopify",
@@ -68,7 +68,7 @@ export const services: Service[] = [
     contactLabel: "Shopify / online store",
     short: "Store setup, themes, product upload, payments, shipping and migration.",
     intro:
-      "CodeMotive sets up Shopify stores for shops and brands in Pakistan and worldwide, with local payments and courier delivery or international checkout.",
+      "CodeMotive sets up Shopify stores for shops and brands in the UK, the US and Pakistan, with local payments and courier delivery or international checkout.",
     problem:
       "Selling through DMs and Daraz means lost orders, manual payment checks and fees on every sale. Your own store takes orders and payments around the clock.",
     included: [

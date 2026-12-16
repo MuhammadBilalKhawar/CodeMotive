@@ -25,7 +25,7 @@ export const siteConfig = {
   // The one sentence used to describe the company everywhere (about page,
   // metadata, JSON-LD). Keep it identical across the site and profiles.
   summary:
-    "CodeMotive is a Lahore-based web development firm that builds business websites, Shopify stores, integrations and AI automation for businesses in Pakistan and worldwide.",
+    "CodeMotive is a Lahore web development firm that builds websites, Shopify stores, integrations and AI automation for businesses in the UK, US, Pakistan and worldwide.",
   themeColor: "#0F2D23",
   email: "team@code-motive.dev",
   address: {

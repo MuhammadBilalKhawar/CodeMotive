@@ -176,6 +176,9 @@ export const ukServiceFrom = (slug: string) => {
   return service ? `From ${formatGbp(service.from)}${service.unit === "monthly" ? "/month" : ""}` : null
 }
 
+// The UK offer that matches a PKR/USD package id (e.g. "business"), if any.
+export const ukOfferFor = (id: string) => [...ukPlans, ...ukExtras, ...ukCarePlans].find((o) => o.id === id)
+
 export const ukPriceText = (offer: UkOffer) =>
   `${offer.isFrom ? "from " : ""}${formatGbp(offer.from)}${offer.unit === "monthly" ? "/month" : ""}`
 

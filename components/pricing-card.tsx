@@ -1,10 +1,10 @@
 import Link from "next/link"
 import { ArrowRight, Check, Clock, RefreshCw } from "lucide-react"
 import { cn } from "@/lib/utils"
-import { formatDelivery, type PricingPackage } from "@/data/pricing"
+import { formatDelivery, type Currency, type PricingPackage } from "@/data/pricing"
 import { PackagePrice } from "@/components/price"
 
-export function PricingCard({ pkg, compact = false }: { pkg: PricingPackage; compact?: boolean }) {
+export function PricingCard({ pkg, compact = false, currency }: { pkg: PricingPackage; compact?: boolean; currency?: Currency }) {
   const features = compact ? pkg.features.slice(0, 4) : pkg.features
   const popular = Boolean(pkg.popular)
 
@@ -34,7 +34,7 @@ export function PricingCard({ pkg, compact = false }: { pkg: PricingPackage; com
         <h3 className={cn("font-heading font-bold text-xl mb-2", popular ? "text-white" : "text-forest")}>{pkg.name}</h3>
         <p className={cn("text-sm mb-6 min-h-10", popular ? "text-mint" : "text-charcoal/80")}>{pkg.audience}</p>
 
-        <PackagePrice pkg={pkg} className={cn("mb-6", popular ? "text-white" : "text-forest")} />
+        <PackagePrice pkg={pkg} currency={currency} className={cn("mb-6", popular ? "text-white" : "text-forest")} />
 
         <div aria-hidden className={cn("h-px mb-6", popular ? "bg-sage/30" : "bg-sage/20")} />
 

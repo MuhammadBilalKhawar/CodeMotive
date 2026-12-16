@@ -3,11 +3,16 @@ import { siteConfig } from "@/config/site"
 import { founders } from "@/data/founders"
 import type { FaqItem } from "@/data/faq"
 import type { PricingPackage } from "@/lib/content-schema"
+import { ukCarePlans, ukExtras, ukOfferFor, ukPlans } from "@/data/pricing-uk"
 
 // Shared metadata and JSON-LD builders, so every page's title, Open Graph
 // tags and structured data follow the same rules and use the same data.
 
 export const organizationId = `${siteConfig.url}/#organization`
+
+// Where we take clients, for structured data. The UK and the US come first:
+// they are the main markets for new clients.
+export const areaServed = ["United Kingdom", "United States", "Pakistan", "Worldwide"]
 export const absoluteUrl = (path: string) => `${siteConfig.url}${path === "/" ? "" : path}`
 
 type PageMetaInput = {
@@ -39,7 +44,8 @@ export function pageMetadata({ title, description, path, noIndex, type = "websit
       url: path,
       type,
       siteName: siteConfig.name,
-      locale: "en_PK",
+      locale: "en_GB",
+      alternateLocale: ["en_US", "en_PK"],
       images: [shareImage],
     },
     twitter: { card: "summary_large_image", title: fullTitle, description, images: [shareImage.url] },
@@ -84,23 +90,70 @@ export function faqJsonLd(items: FaqItem[]) {
   }
 }
 
-// One offer per published "starting from" price, per currency.
+// One offer per published "starting from" price, per currency: PKR and USD
+// from the live pricing data, GBP from the UK price list.
+type OfferPrice = { name: string; packageId: string; amount: number; currency: string; monthly: boolean }
+
+function offerJson({ name, packageId, amount, currency, monthly }: OfferPrice) {
+  return {
+    "@type": "Offer",
+    name,
+    url: absoluteUrl(`/contact?package=${packageId}`),
+    ...(currency === "GBP" && { areaServed: "United Kingdom" }),
+    ...(currency === "USD" && { areaServed: ["United States", "Worldwide"] }),
+    ...(currency === "PKR" && { areaServed: "Pakistan" }),
+    priceSpecification: {
+      "@type": "PriceSpecification",
+      minPrice: amount,
+      priceCurrency: currency,
+      ...(monthly && { unitText: "MONTH" }),
+    },
+  }
+}
+
 function offers(packages: PricingPackage[]) {
-  return packages.flatMap((pkg) =>
-    (["PKR", "USD"] as const)
-      .filter((currency) => pkg.priceFrom[currency] !== null)
-      .map((currency) => ({
-        "@type": "Offer",
-        name: pkg.name,
-        url: absoluteUrl(`/contact?package=${pkg.id}`),
-        priceSpecification: {
-          "@type": "PriceSpecification",
-          minPrice: pkg.priceFrom[currency],
-          priceCurrency: currency,
-          ...(pkg.unit === "monthly" && { unitText: "MONTH" }),
-        },
+  return packages.flatMap((pkg) => {
+    const monthly = pkg.unit === "monthly"
+    const local = (["PKR", "USD"] as const)
+      .map((currency) => ({ currency, amount: pkg.priceFrom[currency] }))
+      .filter((p): p is { currency: "PKR" | "USD"; amount: number } => p.amount !== null)
+      .map(({ currency, amount }) => offerJson({ name: pkg.name, packageId: pkg.id, amount, currency, monthly }))
+    const uk = ukOfferFor(pkg.id)
+    const gbp = uk
+      ? [offerJson({ name: uk.name, packageId: uk.contactPackage, amount: uk.from, currency: "GBP", monthly: uk.unit === "monthly" })]
+      : []
+    return [...gbp, ...local]
+  })
+}
+
+// Every UK offer with its GBP "from" price, for the UK pricing page.
+export function ukOfferCatalogJsonLd(path: string) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    name: `${siteConfig.name} UK prices`,
+    url: absoluteUrl(path),
+    itemListElement: [...ukPlans, ...ukExtras, ...ukCarePlans].map((o) => ({
+      ...offerJson({ name: o.name, packageId: o.contactPackage, amount: o.from, currency: "GBP", monthly: o.unit === "monthly" }),
+      seller: { "@id": organizationId },
+    })),
+  }
+}
+
+// Every package with a USD "from" price, for the US pricing page.
+export function usOfferCatalogJsonLd(path: string, packages: PricingPackage[]) {
+  return {
+    "@context": "https://schema.org",
+    "@type": "OfferCatalog",
+    name: `${siteConfig.name} US prices`,
+    url: absoluteUrl(path),
+    itemListElement: packages
+      .filter((pkg) => pkg.priceFrom.USD !== null)
+      .map((pkg) => ({
+        ...offerJson({ name: pkg.name, packageId: pkg.id, amount: pkg.priceFrom.USD!, currency: "USD", monthly: pkg.unit === "monthly" }),
+        seller: { "@id": organizationId },
       })),
-  )
+  }
 }
 
 export function serviceJsonLd({ name, description, path, packages }: { name: string; description: string; path: string; packages: PricingPackage[] }) {
@@ -113,7 +166,7 @@ export function serviceJsonLd({ name, description, path, packages }: { name: str
     description,
     url: absoluteUrl(path),
     provider: { "@id": organizationId },
-    areaServed: ["Pakistan", "Worldwide"],
+    areaServed,
     ...(list.length && { offers: list }),
   }
 }

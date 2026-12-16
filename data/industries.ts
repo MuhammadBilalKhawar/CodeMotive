@@ -1,4 +1,12 @@
 import type { FaqItem } from "@/data/faq"
+import { extraPagePrice, formatGbp, ukOfferFor } from "@/data/pricing-uk"
+import { defaultPackages, extraPrices, findPackage, formatPrice } from "@/data/pricing"
+
+// UK and US "from" prices for a plan, for the FAQ and meta texts that name a
+// market. GBP comes from the UK price list, USD from the default packages.
+const ukFrom = (id: string) => formatGbp(ukOfferFor(id)?.from ?? 0)
+const usdFrom = (id: string) => formatPrice(findPackage(defaultPackages, id)?.priceFrom.USD ?? 0, "USD")
+const usdExtraPage = formatPrice(extraPrices.page.USD, "USD")
 
 // Industry pages (/industries/[slug]). Each one is written for that business
 // type; prices come from the live pricing data through `packageId`.
@@ -7,15 +15,17 @@ export type Industry = {
   name: string
   // Label for cards and breadcrumbs.
   short: string
-  icon: "restaurant" | "salon" | "clinic" | "retail" | "home"
+  icon: "restaurant" | "salon" | "clinic" | "retail" | "home" | "physio" | "bakery"
   // Answer-first opening an AI assistant can quote. "{price}" is replaced with
-  // the live starting price for `packageId`.
+  // the starting price for `packageId` in GBP, PKR and USD.
   intro: string
   problem: string
   needs: { title: string; text: string }[]
   // Services that fit, best first (slugs from data/services.ts).
   serviceSlugs: string[]
   packageId: string
+  // UK plan to quote when it differs from `packageId` (ids from data/pricing-uk.ts).
+  ukPlanId?: string
   // Projects whose industry contains one of these words are shown as examples.
   projectIndustries: string[]
   faqs: FaqItem[]
@@ -51,6 +61,38 @@ export const industries: Industry[] = [
     ],
     metaTitle: "Restaurant & Cafe Website Design",
     metaDescription: "Restaurant and cafe websites with your menu, WhatsApp ordering, location, hours and table booking. Fast on mobile. Fixed quote before we start.",
+  },
+  {
+    slug: "bakeries",
+    name: "Websites for Bakeries & Cake Makers",
+    short: "Bakeries & cakes",
+    icon: "bakery",
+    intro:
+      "CodeMotive builds websites for bakeries and cake makers, with a cake order form, collection or pickup slots, a gallery of your bakes and allergen information, so customers can order a celebration cake without a long DM thread. Bakery websites start from {price}.",
+    problem:
+      "Custom cake orders usually arrive as Instagram DMs: size, flavour, date and message come in one question at a time, and an order can get lost between posts while you're busy baking.",
+    needs: [
+      { title: "A cake order form", text: "Asks for size, flavour, date, message and a photo of the design up front, so you can price the order straight away." },
+      { title: "Collection, pickup and delivery slots", text: "Customers choose a collection or pickup day and time from the slots you set, or ask for delivery where you offer it." },
+      { title: "A gallery of your bakes", text: "Cakes, cupcakes and bakes in a gallery, compressed so the photos load fast on phones." },
+      { title: "Allergen information", text: "Allergens listed for each product, so customers can check before they order. You give us the details and we present them clearly." },
+      { title: "Linked to Instagram", text: "Your latest posts on the site, and your Instagram bio linking straight to the order form." },
+      { title: "Found on Google", text: "Opening hours, a map and your Google Business Profile linked to the site, for searches such as cake shop near me." },
+    ],
+    serviceSlugs: ["websites", "integrations", "care-plans"],
+    packageId: "starter",
+    ukPlanId: "ordering",
+    projectIndustries: ["bakery", "cake", "patisserie"],
+    faqs: [
+      { question: "Can customers pay a deposit when they order?", answer: "Yes. A deposit or full payment can be taken through a payment link or a checkout, depending on your payment provider. We confirm which works for you in your quote." },
+      { question: "Can I stop orders on days I'm fully booked?", answer: "Yes. We set the order form up so you can mark days as fully booked, and customers only see the days you can still take." },
+      { question: "Can you show allergen information?", answer: "Yes. Each product can list its allergens. You give us the information and we present it clearly on the page." },
+      { question: "I take orders on Instagram already. Why add a website?", answer: "A website shows up on Google, takes orders while you're baking, and asks every question up front. Your Instagram bio can link straight to the order form." },
+      { question: "How much does a bakery website cost in the US?", answer: `US bakery websites start from ${usdFrom("starter")}. You get a fixed quote in dollars before any work starts, and the homepage mockup is free.` },
+      { question: "How much does a bakery website cost in the UK?", answer: `UK bakery websites with an order form start from ${ukFrom("ordering")} on our Online Ordering Site package. You get a fixed quote in pounds before any work starts, and the homepage mockup is free.` },
+    ],
+    metaTitle: "Bakery & Cake Maker Website Design",
+    metaDescription: `Websites for bakeries and cake makers: cake order form, pickup slots, gallery, allergen info and Instagram. From ${ukFrom("ordering")} in the UK, ${usdFrom("starter")} in the US.`,
   },
   {
     slug: "salons",
@@ -107,6 +149,37 @@ export const industries: Industry[] = [
     ],
     metaTitle: "Clinic & Doctor Website Design",
     metaDescription: "Clinic websites with doctor profiles, timings, online appointments, maps and WhatsApp. Mobile-first and careful with patient data. Fixed quote.",
+  },
+  {
+    slug: "physiotherapy",
+    name: "Websites for Physiotherapy & Physical Therapy Clinics",
+    short: "Physio & physical therapy",
+    icon: "physio",
+    intro:
+      "CodeMotive builds websites for independent physiotherapy and physical therapy clinics in the UK and the US, with a page for each treatment, your prices and a Book now button that opens the booking system you already use, such as Cliniko, Jane, TM3 or Fresha, so patients can book an assessment online. Clinic websites start from {price}.",
+    problem:
+      "Most people with back, knee or sports injuries look for a physio or physical therapist on their phone and book the first clinic that shows its prices and a free slot. If your site is out of date, or booking only works by phone during clinic hours, they book somewhere else.",
+    needs: [
+      { title: "Online booking you already use", text: "A Book now button on every page opens your Cliniko, Jane, TM3 or Fresha booking page, or the online scheduling of the system you use, embedded where it allows. Your diary stays where it is." },
+      { title: "A page for each treatment", text: "Back and neck pain, sports injuries, post-surgery rehab, sports massage: one page each, so people searching for that problem find you." },
+      { title: "Prices and insurance up front", text: "Assessment and follow-up prices, plus the insurers or insurance plans you accept, written from the details you send us." },
+      { title: "Your physios and qualifications", text: "Profiles with HCPC registration and CSP membership in the UK, or state licensure and credentials such as DPT in the US, plus specialist areas, from the details you provide." },
+      { title: "Careful with patient data", text: "Website forms ask only for contact details and a preferred time. Clinical notes stay in your practice software, not on the website." },
+      { title: "Reviews and Google Business Profile", text: "Your Google reviews and listing linked to the site, which helps in local searches such as physio near me or physical therapy near me." },
+    ],
+    serviceSlugs: ["websites", "integrations", "care-plans"],
+    packageId: "business",
+    projectIndustries: ["physio"],
+    faqs: [
+      { question: "Can you link my website to Cliniko, Jane or TM3?", answer: "Yes. We add your existing online booking page to the site, as a Book now button or embedded where your system allows it. Your diary and patient records stay in your practice software." },
+      { question: "How much does a physiotherapy clinic website cost in the UK?", answer: `UK clinic websites with online booking start from ${ukFrom("business")} on our Business package, with extra pages at ${formatGbp(extraPagePrice)} each. You get a fixed quote in pounds before any work starts, and the homepage mockup is free.` },
+      { question: "How much does a physical therapy website cost in the US?", answer: `US clinic websites with online booking start from ${usdFrom("business")} on our Business package, with extra pages at ${usdExtraPage} each. You get a fixed quote in dollars before any work starts, and the homepage mockup is free.` },
+      { question: "Who writes the treatment pages?", answer: "You tell us which treatments you offer and how you work, and we write and structure the pages for you to check. Nothing about treatments or outcomes goes live until you approve it." },
+      { question: "Can patients see prices and insurers before they book?", answer: "Yes. We list your assessment and follow-up prices and the insurers or plans you accept, so patients know what to expect before they book." },
+      { question: "How is patient data handled?", answer: "The website collects only contact details and booking preferences. Clinical notes and medical history stay in your practice software, which is built for that." },
+    ],
+    metaTitle: "Physio & Physical Therapy Website Design",
+    metaDescription: `Websites for UK physio and US physical therapy clinics: treatment pages, prices, insurance and online booking. From ${ukFrom("business")} or ${usdFrom("business")}.`,
   },
   {
     slug: "retail",

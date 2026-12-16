@@ -8,7 +8,7 @@ import { GoogleAnalytics } from "@/components/analytics/google-analytics"
 import { ConsentBanner } from "@/components/analytics/consent-banner"
 import { SiteContactProvider } from "@/components/site-contact"
 import { siteConfig } from "@/config/site"
-import { organizationId, websiteJsonLd } from "@/lib/seo"
+import { areaServed, organizationId, websiteJsonLd } from "@/lib/seo"
 import { getAiSettings, getSite, getTeam } from "@/lib/cms"
 import { siteContact, type SiteInfo } from "@/lib/cms/site-info"
 import type { TeamContent } from "@/lib/cms/schemas"
@@ -31,7 +31,7 @@ const organizationJsonLd = (site: SiteInfo, team: TeamContent) => ({
     addressCountry: site.address.countryCode,
   },
   founder: team.map((member) => ({ "@type": "Person", name: member.name })),
-  areaServed: ["Pakistan", "Worldwide"],
+  areaServed,
   sameAs: site.socialProfiles.map((profile) => profile.url),
 })
 

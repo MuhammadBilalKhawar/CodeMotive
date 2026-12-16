@@ -12,8 +12,11 @@ export function MarketSwitch({ gbp, children }: { gbp: React.ReactNode; children
   return <>{market === "GBP" ? gbp : children}</>
 }
 
-export function PackagePrice({ pkg, className }: { pkg: PricingPackage; className?: string }) {
-  const { currency } = useVisitor()
+// `currency` fixes the currency, e.g. USD on the US pricing page, whatever
+// market the visitor has picked.
+export function PackagePrice({ pkg, className, currency: fixed }: { pkg: PricingPackage; className?: string; currency?: Currency }) {
+  const visitor = useVisitor()
+  const currency = fixed ?? visitor.currency
   const amount = pkg.priceFrom[currency]
 
   if (amount === null) {
@@ -56,8 +59,9 @@ export function StartingFrom({
   )
 }
 
-export function ExtraPrices({ className }: { className?: string }) {
-  const { currency } = useVisitor()
+export function ExtraPrices({ className, currency: fixed }: { className?: string; currency?: Currency }) {
+  const visitor = useVisitor()
+  const currency = fixed ?? visitor.currency
   const price = (amounts: Record<Currency, number>) => formatPrice(amounts[currency], currency)
 
   return (

@@ -34,7 +34,7 @@ export async function Footer() {
           </Link>
           <p className="eyebrow text-mint mb-3">{site.tagline}</p>
           <p className="text-sm text-mint/85 leading-relaxed max-w-xs">
-            Websites, online stores and automations for businesses in Pakistan and worldwide.
+            Websites, online stores and automations for businesses in the UK, the US, Pakistan and worldwide.
           </p>
         </div>
 
