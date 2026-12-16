@@ -59,7 +59,7 @@ export const ukPlans: UkOffer[] = [
   {
     id: "ordering",
     name: "Online Ordering Site",
-    from: 795,
+    from: 695,
     unit: "one-time",
     isFrom: true,
     includes: ["Fixed template", "Order enquiry form", "Gallery", "Mobile-first design", "Hosting and domain setup"],

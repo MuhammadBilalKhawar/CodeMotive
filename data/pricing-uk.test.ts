@@ -23,7 +23,7 @@ import { GET as llmsTxt } from "@/app/llms.txt/route"
 // file on purpose: if either side drifts, this fails.
 const specPlans = [
   { name: "Starter", from: 495, includes: ["Up to 5 pages", "Mobile-first design", "Enquiry form", "WhatsApp or contact button", "Google Maps location", "Hosting and domain setup"], raises: "Extra pages (£35 each)", delivery: "Up to 2 weeks, then 1 week of revisions" },
-  { name: "Online Ordering Site", from: 795, includes: ["Fixed template", "Order enquiry form", "Gallery", "Mobile-first design", "Hosting and domain setup"], raises: "Extra pages; custom order fields", delivery: "Up to 2 weeks, then 1 week of revisions" },
+  { name: "Online Ordering Site", from: 695, includes: ["Fixed template", "Order enquiry form", "Gallery", "Mobile-first design", "Hosting and domain setup"], raises: "Extra pages; custom order fields", delivery: "Up to 2 weeks, then 1 week of revisions" },
   { name: "Business", from: 795, popular: true, includes: ["Up to 10 pages", "A blog you can update yourself", "Booking or enquiry forms", "Hosting and domain setup"], raises: "Extra pages; extra forms", delivery: "Up to 2 weeks, then 1 week of revisions" },
   { name: "Shopify Store", from: 999, includes: ["Store setup and theme customisation", "Up to 30 products", "Payments (Stripe, Shopify Payments)", "UK shipping and VAT setup"], raises: "Extra products; custom features", delivery: "Timeline agreed in your quote" },
 ]
