@@ -53,7 +53,11 @@ export const physioWebsiteCostUk: BlogPost = {
 
       <h2>Running costs to plan for</h2>
       <ul>
-        <li>Your domain and hosting, bought in your own name and paid to the provider directly. We handle the setup.</li>
+        <li>Your domain name, bought in your own name. We handle the setup.</li>
+        <li>
+          Hosting: we host most sites free on Vercel or Cloudflare. If you want dedicated hosting, it runs on a DigitalOcean
+          monthly plan that you pay DigitalOcean for directly.
+        </li>
         <li>Your booking software&apos;s own subscription, which you already pay if you use Cliniko, Jane, TM3 or Fresha.</li>
         <li>
           An optional care plan from {formatGbp(careFrom)} a month for monitoring, backups and security updates. You can also

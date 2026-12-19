@@ -156,7 +156,7 @@ export const defaultFaqs: FaqContent = {
     {
       question: "Is there a monthly fee?",
       answer:
-        "Not for the build itself, and the first year of hosting is free. After that, hosting and care plans for updates and edits are optional. Third-party costs such as your domain or a Shopify plan are paid directly to those providers.",
+        "Not for the build. Most sites are hosted free on Vercel or Cloudflare, and care plans are optional. Your domain, a DigitalOcean plan or a Shopify plan are paid to those providers directly.",
     },
     { question: "Who owns the site?", answer: "You do. Once the project is paid in full, the website, its content and your domain are yours." },
     {
