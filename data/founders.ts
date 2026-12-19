@@ -22,7 +22,7 @@ export const founders: Founder[] = [
     handles: ["Front-end builds and responsive layouts", "Deployment and hosting setup", "Updates and changes after launch"],
   },
   {
-    name: "Muhammad Bilal",
+    name: "Muhammad Bilal Khawar",
     initials: "MB",
     role: "Co-founder · Lead Developer",
     experience: "2 years of industry experience",

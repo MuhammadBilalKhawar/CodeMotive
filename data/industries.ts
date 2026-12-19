@@ -7,6 +7,7 @@ import { defaultPackages, extraPrices, findPackage, formatPrice } from "@/data/p
 const ukFrom = (id: string) => formatGbp(ukOfferFor(id)?.from ?? 0)
 const usdFrom = (id: string) => formatPrice(findPackage(defaultPackages, id)?.priceFrom.USD ?? 0, "USD")
 const usdExtraPage = formatPrice(extraPrices.page.USD, "USD")
+const pkrFrom = (id: string) => formatPrice(findPackage(defaultPackages, id)?.priceFrom.PKR ?? 0, "PKR")
 
 // Industry pages (/industries/[slug]). Each one is written for that business
 // type; prices come from the live pricing data through `packageId`.
@@ -15,7 +16,7 @@ export type Industry = {
   name: string
   // Label for cards and breadcrumbs.
   short: string
-  icon: "restaurant" | "salon" | "clinic" | "retail" | "home" | "physio" | "bakery"
+  icon: "restaurant" | "salon" | "clinic" | "retail" | "home" | "physio" | "bakery" | "boutique" | "business"
   // Answer-first opening an AI assistant can quote. "{price}" is replaced with
   // the starting price for `packageId` in GBP, PKR and USD.
   intro: string
@@ -77,7 +78,7 @@ export const industries: Industry[] = [
       { title: "A gallery of your bakes", text: "Cakes, cupcakes and bakes in a gallery, compressed so the photos load fast on phones." },
       { title: "Allergen information", text: "Allergens listed for each product, so customers can check before they order. You give us the details and we present them clearly." },
       { title: "Linked to Instagram", text: "Your latest posts on the site, and your Instagram bio linking straight to the order form." },
-      { title: "Found on Google", text: "Opening hours, a map and your Google Business Profile linked to the site, for searches such as cake shop near me." },
+      { title: "Set up for Google search", text: "Opening hours, a map and your Google Business Profile linked to the site, for searches such as cake shop near me." },
     ],
     serviceSlugs: ["websites", "integrations", "care-plans"],
     packageId: "starter",
@@ -174,7 +175,7 @@ export const industries: Industry[] = [
       { question: "Can you link my website to Cliniko, Jane or TM3?", answer: "Yes. We add your existing online booking page to the site, as a Book now button or embedded where your system allows it. Your diary and patient records stay in your practice software." },
       { question: "How much does a physiotherapy clinic website cost in the UK?", answer: `UK clinic websites with online booking start from ${ukFrom("business")} on our Business package, with extra pages at ${formatGbp(extraPagePrice)} each. You get a fixed quote in pounds before any work starts, and the homepage mockup is free.` },
       { question: "How much does a physical therapy website cost in the US?", answer: `US clinic websites with online booking start from ${usdFrom("business")} on our Business package, with extra pages at ${usdExtraPage} each. You get a fixed quote in dollars before any work starts, and the homepage mockup is free.` },
-      { question: "Who writes the treatment pages?", answer: "You tell us which treatments you offer and how you work, and we write and structure the pages for you to check. Nothing about treatments or outcomes goes live until you approve it." },
+      { question: "Who writes the treatment pages?", answer: "You tell us which treatments you offer and how you work, and we write and structure the pages for you to check. Writing is added to your quote unless you send the text. Nothing about treatments or outcomes goes live until you approve it." },
       { question: "Can patients see prices and insurers before they book?", answer: "Yes. We list your assessment and follow-up prices and the insurers or plans you accept, so patients know what to expect before they book." },
       { question: "How is patient data handled?", answer: "The website collects only contact details and booking preferences. Clinical notes and medical history stay in your practice software, which is built for that." },
     ],
@@ -210,6 +211,35 @@ export const industries: Industry[] = [
     metaDescription: "Online stores for clothing brands and shops: products, sizes, cash on delivery, JazzCash, Easypaisa and courier delivery. Shopify or custom-built.",
   },
   {
+    slug: "boutiques",
+    name: "Websites for Clothing & Bridal Boutiques",
+    short: "Clothing & bridal boutiques",
+    icon: "boutique",
+    intro:
+      "CodeMotive builds websites for clothing and bridal boutiques in the UK, the US and Pakistan, with your collections, prices or price ranges, a booking form for fittings and bridal appointments, and your Instagram linked in, so customers can browse and book before they visit. Boutique websites start from {price}.",
+    problem:
+      "Boutique customers find you on Instagram, then ask in DMs about sizes, prices, rentals and appointment times. Answering each one by hand is slow, and a customer who has to wait for a reply often books somewhere else.",
+    needs: [
+      { title: "Collections that look their best", text: "Lookbook-style pages for each collection, with photos compressed so they load fast on phones." },
+      { title: "Fitting and bridal appointments", text: "A booking form for fittings, bridal consultations or rental viewings, with the date and time the customer prefers." },
+      { title: "Prices and rental terms up front", text: "Prices or price ranges, rental periods and deposits written from the details you send us, so fewer questions reach your DMs." },
+      { title: "Size guides", text: "A clear size guide for each collection, so customers can choose with confidence." },
+      { title: "Linked to Instagram and WhatsApp", text: "Your latest posts on the site, your Instagram bio linking back, and a WhatsApp button for quick questions." },
+      { title: "Ready to sell online later", text: "When you want to take orders and payments, we can move your catalogue to a Shopify store." },
+    ],
+    serviceSlugs: ["websites", "shopify", "integrations"],
+    packageId: "starter",
+    projectIndustries: ["boutique", "bridal", "fashion", "clothing"],
+    faqs: [
+      { question: "Can customers book a fitting or bridal appointment online?", answer: "Yes. The site has a booking form for fittings, consultations or rental viewings. You confirm each appointment, or we connect a booking tool you already use." },
+      { question: "Can I show dresses for rent as well as for sale?", answer: "Yes. Each item or collection can show whether it is for sale or rent, with your rental period and deposit terms." },
+      { question: "Do I need an online store, or just a website?", answer: `Most boutiques start with a website that shows collections and takes appointments. If you want to sell online, a Shopify store starts from ${ukFrom("shopify")} in the UK or ${usdFrom("shopify")} in the US.` },
+      { question: "How much does a boutique website cost?", answer: `Boutique websites start from ${ukFrom("starter")} in the UK and ${usdFrom("starter")} in the US, with extra pages at ${formatGbp(extraPagePrice)} or ${usdExtraPage} each. You get a fixed quote before any work starts, and the homepage mockup is free.` },
+    ],
+    metaTitle: "Clothing & Bridal Boutique Website Design",
+    metaDescription: `Websites for clothing and bridal boutiques: collections, fitting and bridal appointment booking, rental terms and Instagram. From ${ukFrom("starter")} or ${usdFrom("starter")}.`,
+  },
+  {
     slug: "home-services",
     name: "Websites for Home Services & Contractors",
     short: "Home services",
@@ -236,6 +266,35 @@ export const industries: Industry[] = [
     ],
     metaTitle: "Websites for Home Services & Contractors",
     metaDescription: "Websites for plumbers, electricians, AC repair, cleaners and builders: services, areas, quote requests, call and WhatsApp buttons. Fixed quote.",
+  },
+  {
+    slug: "small-businesses",
+    name: "Websites for Small Businesses",
+    short: "Any small business",
+    icon: "business",
+    intro:
+      "CodeMotive builds websites for small businesses of any kind, from shops and studios to consultants and local services, in the UK, the US and Pakistan. You get a fast, mobile-first site with your services, prices, contact form and Google Maps location, usually live within 3 weeks. Small business websites start from {price}.",
+    problem:
+      "Most customers look a business up on their phone before they get in touch. Without a clear website they can't see what you offer, what it costs or how to reach you, so they choose a business that shows it.",
+    needs: [
+      { title: "Your services and prices", text: "A page for what you offer, with prices or starting prices, so customers know what to expect." },
+      { title: "Enquiries and bookings", text: "A contact or booking form and a WhatsApp button, so customers can reach you without phoning." },
+      { title: "Set up for Google search", text: "Basic SEO, your Google Business Profile linked, and Google Maps on the contact page." },
+      { title: "Fast on phones", text: "A mobile-first design that loads quickly, because most visitors arrive on a phone." },
+      { title: "Easy to update", text: "A blog or simple editing for what changes often, or small edits each month on a care plan." },
+      { title: "Room to grow", text: "Add an online store, integrations or an AI chat assistant later, without starting again." },
+    ],
+    serviceSlugs: ["websites", "integrations", "care-plans"],
+    packageId: "starter",
+    projectIndustries: [],
+    faqs: [
+      { question: "How much does a small business website cost?", answer: `Small business websites start from ${ukFrom("starter")} in the UK, ${usdFrom("starter")} in the US and ${pkrFrom("starter")} in Pakistan for up to 5 pages. You get a fixed quote before any work starts.` },
+      { question: "How long does it take to build?", answer: "Most small business websites go live within 3 weeks, including a week for your revisions. The timeline in your quote depends on the number of pages and how quickly your content arrives." },
+      { question: "My business isn't listed on your site. Can you still help?", answer: "Yes. We build websites for any small business. Tell us what you do and who your customers are, and we'll suggest the pages and features that fit." },
+      { question: "Do I need a website if I have Instagram or Facebook?", answer: "A website shows up on Google, can't be taken away by a platform change, and puts your services, prices and contact details in one place. Your social profiles can link straight to it." },
+    ],
+    metaTitle: "Small Business Website Design",
+    metaDescription: `Websites for any small business in the UK, the US and Pakistan: services, prices, enquiry forms and Google Maps. From ${ukFrom("starter")}, ${usdFrom("starter")} or ${pkrFrom("starter")}.`,
   },
 ]
 

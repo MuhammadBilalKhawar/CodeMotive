@@ -9,6 +9,8 @@ import { ConsentBanner } from "@/components/analytics/consent-banner"
 import { SiteContactProvider } from "@/components/site-contact"
 import { siteConfig } from "@/config/site"
 import { areaServed, organizationId, websiteJsonLd } from "@/lib/seo"
+import { services } from "@/data/services"
+import { industries } from "@/data/industries"
 import { getAiSettings, getSite, getTeam } from "@/lib/cms"
 import { siteContact, type SiteInfo } from "@/lib/cms/site-info"
 import type { TeamContent } from "@/lib/cms/schemas"
@@ -30,8 +32,26 @@ const organizationJsonLd = (site: SiteInfo, team: TeamContent) => ({
     addressLocality: site.address.locality,
     addressCountry: site.address.countryCode,
   },
-  founder: team.map((member) => ({ "@type": "Person", name: member.name })),
+  // Role and LinkedIn link (set in the admin's Team editor) help search and AI
+  // tools tell CodeMotive apart from companies with similar names.
+  founder: team.map((member) => ({
+    "@type": "Person",
+    name: member.name,
+    jobTitle: member.role,
+    worksFor: { "@id": organizationId },
+    ...(member.linkedinUrl && { sameAs: [member.linkedinUrl] }),
+  })),
   areaServed,
+  // What the business does, in plain words, for search and AI tools.
+  knowsAbout: [...services.map((s) => s.name), ...industries.map((i) => i.name)],
+  contactPoint: {
+    "@type": "ContactPoint",
+    contactType: "sales",
+    email: site.email,
+    telephone: `+${site.whatsappNumber}`,
+    areaServed,
+    availableLanguage: ["English", "Urdu"],
+  },
   sameAs: site.socialProfiles.map((profile) => profile.url),
 })
 

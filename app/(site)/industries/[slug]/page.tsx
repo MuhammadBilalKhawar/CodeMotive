@@ -3,12 +3,11 @@ import { notFound } from "next/navigation"
 import { Check } from "lucide-react"
 import { industries } from "@/data/industries"
 import { getIndustry, getServices } from "@/lib/cms"
-import { findPackage, formatPrice } from "@/data/pricing"
-import { formatGbp, ukOfferFor } from "@/data/pricing-uk"
+import { findPackage } from "@/data/pricing"
+import { packagePriceText } from "@/lib/market-prices"
 import { visibleProjects } from "@/data/projects"
 import { getPricing, getProjects } from "@/lib/content"
-import { faqJsonLd, pageMetadata } from "@/lib/seo"
-import type { PricingPackage } from "@/lib/content-schema"
+import { faqJsonLd, industryServiceJsonLd, pageMetadata } from "@/lib/seo"
 import { PageHero } from "@/components/page-hero"
 import { Section, SectionHeading } from "@/components/section"
 import { ServiceCard } from "@/components/service-card"
@@ -30,26 +29,14 @@ export async function generateMetadata({ params }: Props): Promise<Metadata> {
   return pageMetadata({ title: industry.metaTitle, description: industry.metaDescription, path: `/industries/${industry.slug}` })
 }
 
-// The page HTML is the same for every visitor, so quote every market:
-// GBP from the UK price list, PKR and USD (the US and elsewhere) from the live pricing data.
-function priceText(pkg: PricingPackage | undefined, ukPlanId: string) {
-  const uk = ukOfferFor(ukPlanId)
-  const parts = [
-    uk && `${formatGbp(uk.from)} in the UK`,
-    pkg?.priceFrom.PKR != null && `${formatPrice(pkg.priceFrom.PKR, "PKR")} in Pakistan`,
-    pkg?.priceFrom.USD != null && `${formatPrice(pkg.priceFrom.USD, "USD")} in the US and elsewhere`,
-  ].filter((part): part is string => Boolean(part))
-  if (parts.length === 0) return pkg ? "a fixed custom quote" : "a fixed quote"
-  if (parts.length === 1) return parts[0]
-  return `${parts.slice(0, -1).join(", ")} or ${parts[parts.length - 1]}`
-}
-
 export default async function IndustryPage({ params }: Props) {
   const industry = await getIndustry((await params).slug)
   if (!industry) notFound()
 
   const [{ packages }, projects] = await Promise.all([getPricing(), getProjects()])
-  const intro = industry.intro.replace("{price}", priceText(findPackage(packages, industry.packageId), industry.ukPlanId ?? industry.packageId))
+  const pkg = findPackage(packages, industry.packageId)
+  const price = packagePriceText(pkg, industry.ukPlanId ?? industry.packageId)
+  const intro = industry.intro.replace("{price}", price ?? "a fixed quote")
   const services = await getServices()
   const related = industry.serviceSlugs.map((slug) => services.find((s) => s.slug === slug)).filter((s) => s !== undefined)
   const examples = visibleProjects(projects).filter((p) =>
@@ -61,6 +48,7 @@ export default async function IndustryPage({ params }: Props) {
   return (
     <>
       <JsonLd data={faqJsonLd(industry.faqs)} />
+      <JsonLd data={industryServiceJsonLd({ name: industry.name, description: intro, path: `/industries/${industry.slug}`, pkg, ukPlanId: industry.ukPlanId ?? industry.packageId })} />
       <PageHero
         eyebrow={industry.short}
         title={industry.name}
@@ -70,6 +58,23 @@ export default async function IndustryPage({ params }: Props) {
           { name: industry.short, path },
         ]}
       />
+
+      {/* Short facts in a list, the shape search snippets and AI answers quote. */}
+      <Section tone="white">
+        <h2 className="font-heading font-bold text-2xl text-forest mb-6">At a glance</h2>
+        <dl className="grid grid-cols-1 md:grid-cols-3 gap-4">
+          {[
+            { term: "Starting price", detail: price ? `From ${price}` : "A fixed quote after a free consultation" },
+            { term: "What's included", detail: industry.needs.map((n) => n.title).join(", ") },
+            { term: "How it starts", detail: "A free homepage mockup, then a fixed written quote before any work starts" },
+          ].map(({ term, detail }) => (
+            <div key={term} className="gradient-border gradient-border-light rounded-2xl bg-neutral p-5">
+              <dt className="text-sm font-semibold text-sage-600 mb-1.5">{term}</dt>
+              <dd className="text-charcoal leading-relaxed">{detail}</dd>
+            </div>
+          ))}
+        </dl>
+      </Section>
 
       <Section>
         <div className="grid grid-cols-1 lg:grid-cols-[1fr_1.6fr] gap-10 lg:gap-14 items-start">

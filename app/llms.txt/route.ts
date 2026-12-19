@@ -1,9 +1,10 @@
 import { siteConfig } from "@/config/site"
-import { formatDelivery, formatPrice, pickPackages } from "@/data/pricing"
+import { findPackage, formatDelivery, formatPrice, pickPackages } from "@/data/pricing"
+import { packagePriceText } from "@/lib/market-prices"
 import { ukPricingLines } from "@/data/pricing-uk"
 import { visibleProjects } from "@/data/projects"
 import { getPricing, getProjects } from "@/lib/content"
-import { getAiSettings, getIndustries, getPublishedPosts, getServices, getSite } from "@/lib/cms"
+import { getAiSettings, getFaqs, getIndustries, getPublishedPosts, getServices, getSite } from "@/lib/cms"
 import { absoluteUrl } from "@/lib/seo"
 import type { PricingPackage } from "@/lib/content-schema"
 
@@ -19,7 +20,7 @@ const price = (pkg: PricingPackage) => {
 }
 
 export async function GET() {
-  const [{ packages, settings }, projects, site, services, industries, posts, ai] = await Promise.all([
+  const [{ packages, settings }, projects, site, services, industries, posts, ai, faqs] = await Promise.all([
     getPricing(),
     getProjects(),
     getSite(),
@@ -27,13 +28,14 @@ export async function GET() {
     getIndustries(),
     getPublishedPosts(),
     getAiSettings(),
+    getFaqs(),
   ])
   const lines: string[] = [
     `# ${siteConfig.name}`,
     "",
     `> ${site.summary}`,
     "",
-    `${siteConfig.name} (${site.tagline}) is based in ${site.fullAddress} and works with clients in the UK, the US, Pakistan and worldwide, remotely over WhatsApp, email and video calls. Every project gets a fixed written quote with scope, price and timeline before work starts. ${site.deliveryPromise} Prices are in PKR for Pakistan, USD for US and other international clients, and GBP for UK clients.`,
+    `${siteConfig.name} (${site.tagline}) builds websites, online stores and automations for small businesses in the UK and the US, with a focus on independent physiotherapy and physical therapy clinics and on bakeries and cake makers. It also works with businesses in Pakistan. The team is based in ${site.fullAddress} and works remotely over WhatsApp, email and video. Every project gets a fixed written quote with scope, price and timeline before work starts. ${site.deliveryPromise} Prices are in GBP for UK clients, USD for US and other international clients, and PKR for Pakistan.`,
     "",
     "## Services",
     "",
@@ -63,8 +65,14 @@ export async function GET() {
     "",
     "## Industries",
     "",
-    ...industries.map((i) => `- [${i.name}](${absoluteUrl(`/industries/${i.slug}`)})`),
+    ...industries.map((i) => {
+      const from = packagePriceText(findPackage(packages, i.packageId), i.ukPlanId ?? i.packageId)
+      return `- [${i.name}](${absoluteUrl(`/industries/${i.slug}`)}): ${i.needs.map((n) => n.title).join("; ")}.${from ? ` From ${from}.` : ""}`
+    }),
   ]
+
+  // Direct answers to the questions buyers ask, in the words the site uses.
+  lines.push("", "## Common questions", "", ...faqs.general.map((f) => `- ${f.question} ${f.answer}`))
 
   const work = visibleProjects(projects)
   if (work.length) {

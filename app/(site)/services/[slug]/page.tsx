@@ -18,6 +18,7 @@ import { CtaBand } from "@/components/cta-band"
 import { serviceIcons } from "@/components/service-card"
 import { JsonLd } from "@/components/json-ld"
 import { faqJsonLd, pageMetadata, serviceJsonLd } from "@/lib/seo"
+import { servicePriceText } from "@/lib/market-prices"
 
 type Props = { params: Promise<{ slug: string }> }
 
@@ -42,6 +43,9 @@ export default async function ServicePage({ params }: Props) {
   const hasPublishedPrice = pkgs.some((p) => p.priceFrom.PKR !== null || p.priceFrom.USD !== null)
   const example = visibleProjects(projects).find((p) => p.services.includes(service.projectTag))
   const Icon = serviceIcons[service.slug]
+  // Answer-first intro with the price in every market, in the server HTML.
+  const prices = servicePriceText(service.slug, pkgs)
+  const intro = prices ? `${service.intro} Prices start from ${prices}, fixed in a written quote before work starts.` : service.intro
 
   return (
     <>
@@ -50,7 +54,7 @@ export default async function ServicePage({ params }: Props) {
       <PageHero
         eyebrow="Services"
         title={service.name}
-        intro={service.intro}
+        intro={intro}
         breadcrumbs={[
           { name: "Services", path: "/services" },
           { name: service.name, path: `/services/${service.slug}` },

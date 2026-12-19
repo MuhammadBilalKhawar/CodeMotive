@@ -54,6 +54,16 @@ export const extraAudiences: HomeContent["audiences"] = [
     text: "A cake order form, collection slots, a gallery of your bakes and allergen details.",
     href: "/industries/bakeries",
   },
+  {
+    title: "Clothing & bridal boutiques",
+    text: "Collections, fitting and bridal appointments, rental terms and your Instagram in one place.",
+    href: "/industries/boutiques",
+  },
+  {
+    title: "Any small business",
+    text: "Services, prices, enquiries and Google Maps, usually live within 3 weeks.",
+    href: "/industries/small-businesses",
+  },
 ]
 
 export const defaultHome: HomeContent = {
@@ -132,9 +142,9 @@ export const defaultFaqs: FaqContent = {
       answer: "{paymentSplit}. In Pakistan we accept {pkrMethodsLower}; international clients can pay by {usdMethods}.",
     },
     {
-      question: "Do you work with clients outside Pakistan?",
+      question: "Do you work with UK and US businesses?",
       answer:
-        "Yes. We work with clients locally and internationally over WhatsApp, email and video calls, and quote international projects in USD.",
+        "Yes, they are our main focus. We work remotely and quote in pounds for the UK, dollars for the US and rupees in Pakistan.",
     },
   ],
   pricing: [
@@ -200,7 +210,7 @@ export const defaultSeo: SeoContent = {
       path: "/industries",
       title: "Websites by Industry",
       description:
-        "Websites and online stores for restaurants, bakeries, salons, clinics, physio clinics, clothing brands and home services, with the features each one needs.",
+        "Websites for restaurants, bakeries, salons, clinics, physio clinics, clothing and bridal boutiques, home services and any small business.",
     },
     {
       path: "/work",

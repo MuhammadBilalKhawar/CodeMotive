@@ -8,9 +8,9 @@ export const websiteCostPakistan: BlogPost = {
   title: "How Much Does a Website Cost in Pakistan?",
   description:
     "What a business website or online store costs in Pakistan, what's included at each price, the extra costs to plan for, and how to keep the cost down.",
-  published: false,
-  datePublished: "2026-10-25",
-  dateUpdated: "2026-10-25",
+  published: true,
+  datePublished: "2026-12-19",
+  dateUpdated: "2026-12-19",
   readingMinutes: 5,
   serviceSlugs: ["websites", "shopify", "care-plans"],
   Content: ({ pricing }) => {
