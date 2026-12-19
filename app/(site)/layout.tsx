@@ -30,7 +30,15 @@ const organizationJsonLd = (site: SiteInfo, team: TeamContent) => ({
     addressLocality: site.address.locality,
     addressCountry: site.address.countryCode,
   },
-  founder: team.map((member) => ({ "@type": "Person", name: member.name })),
+  // Role and LinkedIn link (set in the admin's Team editor) help search and AI
+  // tools tell CodeMotive apart from companies with similar names.
+  founder: team.map((member) => ({
+    "@type": "Person",
+    name: member.name,
+    jobTitle: member.role,
+    worksFor: { "@id": organizationId },
+    ...(member.linkedinUrl && { sameAs: [member.linkedinUrl] }),
+  })),
   areaServed,
   sameAs: site.socialProfiles.map((profile) => profile.url),
 })

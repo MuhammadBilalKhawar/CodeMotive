@@ -132,9 +132,9 @@ export const defaultFaqs: FaqContent = {
       answer: "{paymentSplit}. In Pakistan we accept {pkrMethodsLower}; international clients can pay by {usdMethods}.",
     },
     {
-      question: "Do you work with clients outside Pakistan?",
+      question: "Do you work with UK and US businesses?",
       answer:
-        "Yes. We work with clients locally and internationally over WhatsApp, email and video calls, and quote international projects in USD.",
+        "Yes, UK and US businesses are our main focus. We work remotely and quote in pounds for the UK, dollars for the US and rupees in Pakistan.",
     },
   ],
   pricing: [

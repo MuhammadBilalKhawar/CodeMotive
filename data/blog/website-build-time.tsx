@@ -8,9 +8,9 @@ export const websiteBuildTime: BlogPost = {
   title: "How Long Does It Take to Build a Website?",
   description:
     "Typical timelines for a business website and a Shopify store, the steps in between, and what speeds a project up or slows it down.",
-  published: false,
-  datePublished: "2026-10-25",
-  dateUpdated: "2026-10-25",
+  published: true,
+  datePublished: "2026-12-19",
+  dateUpdated: "2026-12-19",
   readingMinutes: 4,
   serviceSlugs: ["websites", "shopify"],
   Content: ({ pricing }) => (

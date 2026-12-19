@@ -1,5 +1,6 @@
 import Link from "next/link"
 import { priceOf, deliveryOf } from "@/components/blog/price-bits"
+import { formatGbp, ukOfferFor } from "@/data/pricing-uk"
 import type { BlogPost } from "@/data/blog/types"
 
 export const websiteVsInstagram: BlogPost = {
@@ -7,9 +8,9 @@ export const websiteVsInstagram: BlogPost = {
   title: "Do I Need a Website If I Have Instagram?",
   description:
     "Instagram is great for being discovered. What a website adds for a small business, from Google search to bookings, and when Instagram alone is enough.",
-  published: false,
-  datePublished: "2026-10-25",
-  dateUpdated: "2026-10-25",
+  published: true,
+  datePublished: "2026-12-19",
+  dateUpdated: "2026-12-19",
   readingMinutes: 4,
   serviceSlugs: ["websites", "shopify"],
   Content: ({ pricing }) => (
@@ -67,8 +68,9 @@ export const websiteVsInstagram: BlogPost = {
 
       <h2>What it costs</h2>
       <p>
-        A simple business website with us starts from {priceOf(pricing, "starter")} ({priceOf(pricing, "starter", "USD")}{" "}
-        internationally) and usually goes live in {deliveryOf(pricing, "starter")}. If you sell products, an online store starts
+        A simple business website with us starts from {formatGbp(ukOfferFor("starter")?.from ?? 0)} in the UK,{" "}
+        {priceOf(pricing, "starter", "USD")} in the US or {priceOf(pricing, "starter")} in Pakistan, and usually goes live in{" "}
+        {deliveryOf(pricing, "starter")}. If you sell products, an online store starts
         from {priceOf(pricing, "shopify")}. See <Link href="/services/websites">business websites</Link>,{" "}
         <Link href="/services/shopify">online stores</Link>, or <Link href="/contact">ask for a quote</Link>.
       </p>

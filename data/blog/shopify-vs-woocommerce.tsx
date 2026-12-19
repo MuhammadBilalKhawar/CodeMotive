@@ -7,9 +7,9 @@ export const shopifyVsWoocommerce: BlogPost = {
   title: "Shopify vs WooCommerce for a Small Business",
   description:
     "Shopify or WooCommerce for your first online store? A plain comparison of costs, setup, maintenance, payments and cash on delivery for small businesses.",
-  published: false,
-  datePublished: "2026-10-25",
-  dateUpdated: "2026-10-25",
+  published: true,
+  datePublished: "2026-12-19",
+  dateUpdated: "2026-12-19",
   readingMinutes: 5,
   serviceSlugs: ["shopify", "integrations"],
   Content: ({ pricing }) => (
