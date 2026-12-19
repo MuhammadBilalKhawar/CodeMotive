@@ -156,6 +156,31 @@ export function usOfferCatalogJsonLd(path: string, packages: PricingPackage[]) {
   }
 }
 
+// One industry page as a Service: the UK plan it quotes plus the package's
+// PKR and USD prices, so AI tools can state the price per market.
+export function industryServiceJsonLd({ name, description, path, pkg, ukPlanId }: { name: string; description: string; path: string; pkg?: PricingPackage; ukPlanId: string }) {
+  const uk = ukOfferFor(ukPlanId)
+  const list = [
+    ...(uk ? [offerJson({ name: uk.name, packageId: uk.contactPackage, amount: uk.from, currency: "GBP", monthly: uk.unit === "monthly" })] : []),
+    ...(pkg
+      ? (["USD", "PKR"] as const)
+          .filter((c) => pkg.priceFrom[c] !== null)
+          .map((c) => offerJson({ name: pkg.name, packageId: pkg.id, amount: pkg.priceFrom[c]!, currency: c, monthly: pkg.unit === "monthly" }))
+      : []),
+  ]
+  return {
+    "@context": "https://schema.org",
+    "@type": "Service",
+    name,
+    serviceType: "Website design and development",
+    description,
+    url: absoluteUrl(path),
+    provider: { "@id": organizationId },
+    areaServed,
+    ...(list.length && { offers: list }),
+  }
+}
+
 export function serviceJsonLd({ name, description, path, packages }: { name: string; description: string; path: string; packages: PricingPackage[] }) {
   const list = offers(packages)
   return {

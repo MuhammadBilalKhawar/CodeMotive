@@ -54,6 +54,16 @@ export const extraAudiences: HomeContent["audiences"] = [
     text: "A cake order form, collection slots, a gallery of your bakes and allergen details.",
     href: "/industries/bakeries",
   },
+  {
+    title: "Clothing & bridal boutiques",
+    text: "Collections, fitting and bridal appointments, rental terms and your Instagram in one place.",
+    href: "/industries/boutiques",
+  },
+  {
+    title: "Any small business",
+    text: "Services, prices, enquiries and Google Maps, live in 1 to 3 weeks.",
+    href: "/industries/small-businesses",
+  },
 ]
 
 export const defaultHome: HomeContent = {
@@ -200,7 +210,7 @@ export const defaultSeo: SeoContent = {
       path: "/industries",
       title: "Websites by Industry",
       description:
-        "Websites and online stores for restaurants, bakeries, salons, clinics, physio clinics, clothing brands and home services, with the features each one needs.",
+        "Websites for restaurants, bakeries, salons, clinics, physio clinics, clothing and bridal boutiques, home services and any small business.",
     },
     {
       path: "/work",

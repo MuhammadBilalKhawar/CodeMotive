@@ -4,7 +4,7 @@ import { packagePriceText } from "@/lib/market-prices"
 import { ukPricingLines } from "@/data/pricing-uk"
 import { visibleProjects } from "@/data/projects"
 import { getPricing, getProjects } from "@/lib/content"
-import { getAiSettings, getIndustries, getPublishedPosts, getServices, getSite } from "@/lib/cms"
+import { getAiSettings, getFaqs, getIndustries, getPublishedPosts, getServices, getSite } from "@/lib/cms"
 import { absoluteUrl } from "@/lib/seo"
 import type { PricingPackage } from "@/lib/content-schema"
 
@@ -20,7 +20,7 @@ const price = (pkg: PricingPackage) => {
 }
 
 export async function GET() {
-  const [{ packages, settings }, projects, site, services, industries, posts, ai] = await Promise.all([
+  const [{ packages, settings }, projects, site, services, industries, posts, ai, faqs] = await Promise.all([
     getPricing(),
     getProjects(),
     getSite(),
@@ -28,6 +28,7 @@ export async function GET() {
     getIndustries(),
     getPublishedPosts(),
     getAiSettings(),
+    getFaqs(),
   ])
   const lines: string[] = [
     `# ${siteConfig.name}`,
@@ -69,6 +70,9 @@ export async function GET() {
       return `- [${i.name}](${absoluteUrl(`/industries/${i.slug}`)}): ${i.needs.map((n) => n.title).join("; ")}.${from ? ` From ${from}.` : ""}`
     }),
   ]
+
+  // Direct answers to the questions buyers ask, in the words the site uses.
+  lines.push("", "## Common questions", "", ...faqs.general.map((f) => `- ${f.question} ${f.answer}`))
 
   const work = visibleProjects(projects)
   if (work.length) {

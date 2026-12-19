@@ -31,3 +31,22 @@ describe("guides", () => {
     }
   })
 })
+
+describe("industry pages", () => {
+  it("keeps every industry title and description within search limits", async () => {
+    const { industries } = await import("@/data/industries")
+    for (const i of industries) {
+      expect(i.metaTitle.length, i.slug).toBeLessThanOrEqual(47)
+      expect(i.metaDescription.length, i.slug).toBeLessThanOrEqual(155)
+    }
+  })
+
+  it("has a general small business page and a boutiques page with UK and US prices", async () => {
+    const { industries } = await import("@/data/industries")
+    for (const slug of ["small-businesses", "boutiques"]) {
+      const answers = industries.find((i) => i.slug === slug)!.faqs.map((f) => f.answer).join(" ")
+      expect(answers, slug).toContain("£495")
+      expect(answers, slug).toContain("$599")
+    }
+  })
+})

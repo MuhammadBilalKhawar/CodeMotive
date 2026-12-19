@@ -96,7 +96,7 @@ export default async function Home() {
 
       <Section tone="white">
         <SectionHeading eyebrow="Who it's for" title="Built for small and medium" accent="businesses" />
-        <div data-reveal-group className={`grid grid-cols-1 sm:grid-cols-2 gap-5 ${audiences.length === 4 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
+        <div data-reveal-group className={`grid grid-cols-1 sm:grid-cols-2 gap-5 ${audiences.length % 4 === 0 ? "lg:grid-cols-4" : "lg:grid-cols-3"}`}>
           {audiences.map(({ title, text, href }, i) => {
             const Icon = audienceIcon(href, i)
             return (
