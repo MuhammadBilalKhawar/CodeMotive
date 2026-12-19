@@ -144,7 +144,7 @@ export const defaultFaqs: FaqContent = {
     {
       question: "Do you work with UK and US businesses?",
       answer:
-        "Yes, UK and US businesses are our main focus. We work remotely and quote in pounds for the UK, dollars for the US and rupees in Pakistan.",
+        "Yes, they are our main focus. We work remotely and quote in pounds for the UK, dollars for the US and rupees in Pakistan.",
     },
   ],
   pricing: [

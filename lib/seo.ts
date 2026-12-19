@@ -196,7 +196,7 @@ export function serviceJsonLd({ name, description, path, packages }: { name: str
   }
 }
 
-const author = founders.find((f) => f.name === "Muhammad Bilal") ?? founders[0]
+const author = founders.find((f) => f.name.startsWith("Muhammad Bilal")) ?? founders[0]
 
 export const blogAuthor = {
   name: author.name,
