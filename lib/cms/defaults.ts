@@ -61,7 +61,7 @@ export const extraAudiences: HomeContent["audiences"] = [
   },
   {
     title: "Any small business",
-    text: "Services, prices, enquiries and Google Maps, live in 1 to 3 weeks.",
+    text: "Services, prices, enquiries and Google Maps, usually live within 3 weeks.",
     href: "/industries/small-businesses",
   },
 ]

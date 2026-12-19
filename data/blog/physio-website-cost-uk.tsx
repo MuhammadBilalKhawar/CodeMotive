@@ -46,14 +46,14 @@ export const physioWebsiteCostUk: BlogPost = {
           <strong>Extra forms.</strong> For example a separate form for GP or insurer referrals.
         </li>
         <li>
-          <strong>Writing the pages.</strong> You tell us which treatments you offer and how you work; we write and structure the
-          pages for you to check. Nothing about treatments or outcomes goes live until you approve it.
+          <strong>Writing the pages.</strong> If you&apos;d like us to write the treatment pages from your notes, that is added to
+          your quote. Nothing about treatments or outcomes goes live until you approve it.
         </li>
       </ul>
 
       <h2>Running costs to plan for</h2>
       <ul>
-        <li>Your domain name, bought in your own name.</li>
+        <li>Your domain and hosting, bought in your own name and paid to the provider directly. We handle the setup.</li>
         <li>Your booking software&apos;s own subscription, which you already pay if you use Cliniko, Jane, TM3 or Fresha.</li>
         <li>
           An optional care plan from {formatGbp(careFrom)} a month for monitoring, backups and security updates. You can also
