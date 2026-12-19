@@ -64,7 +64,7 @@ export default async function TermsPage() {
           body: (
             <p>
               We fix bugs caused by our work that you report within the support period stated in your quote.
-              Ongoing hosting, updates and edits are available as a monthly care plan.
+              Ongoing updates and edits are available as a monthly care plan.
             </p>
           ),
         },

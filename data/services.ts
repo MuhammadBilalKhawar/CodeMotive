@@ -187,23 +187,23 @@ export const services: Service[] = [
     contactLabel: "Care plan",
     short: "Hosting, backups, updates, uptime checks and small edits every month.",
     intro:
-      "CodeMotive care plans keep your website online, secure and up to date for a fixed monthly fee, with small edits included on Care Plus. Hosting is free for the first year with any website we build.",
+      "CodeMotive care plans keep your website online, secure and up to date for a fixed monthly fee, with small edits included on Care Plus. Most websites we build are hosted free on Vercel or Cloudflare.",
     problem:
       "A website needs updates, backups and the odd change. Without someone looking after it, small problems turn into downtime at the worst moment.",
     included: [
-      "Hosting with SSL, free for the first year",
+      "Free hosting on Vercel or Cloudflare, with SSL",
       "Backups and uptime monitoring",
       "Security updates and a monthly check (Care Basic)",
       "4 small edits a month and priority support (Care Plus)",
     ],
-    timeline: "Billed monthly from launch. Hosting is free for the first year.",
+    timeline: "Billed monthly from launch, only if you choose a plan.",
     packageIds: ["hosting", "care-basic", "care-plus"],
     projectTag: "Websites",
     faqs: [
       {
         question: "Is a care plan required?",
         answer:
-          "No. It's optional, and the first year of hosting is free with any build. After that you can keep Hosting only, choose a care plan, or move the site to your own hosting. If you leave, we hand over your site files and help you move at no charge.",
+          "No. It's optional. Most sites run on free hosting on Vercel or Cloudflare, so you can launch without a plan and add one later. If you leave, we hand over your site files and help you move at no charge.",
       },
       {
         question: "What counts as a small edit?",

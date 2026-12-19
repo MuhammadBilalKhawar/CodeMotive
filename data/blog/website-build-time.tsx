@@ -71,7 +71,7 @@ export const websiteBuildTime: BlogPost = {
 
       <h2>After launch</h2>
       <p>
-        Your site doesn&apos;t stop on launch day. Our <Link href="/services/care-plans">care plans</Link> cover hosting, updates
+        Your site doesn&apos;t stop on launch day. Our <Link href="/services/care-plans">care plans</Link> cover backups, updates
         and small monthly edits, or we can quote changes when you need them.
       </p>
       <p>

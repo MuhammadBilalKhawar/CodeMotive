@@ -106,13 +106,13 @@ export const defaultPackages: PricingPackage[] = [
   {
     id: "hosting",
     name: "Hosting only",
-    audience: "First year included with every website we build.",
+    audience: "For sites that need dedicated hosting, not the free option.",
     priceFrom: { PKR: 1500, USD: 15 },
     unit: "monthly",
     features: ["Hosting for the site we built", "SSL certificate", "Regular backups", "Uptime monitoring"],
     deliveryDays: null,
     revisions: null,
-    notIncluded: ["Domain renewal"],
+    notIncluded: ["Domain renewal", "The DigitalOcean plan, paid to DigitalOcean"],
   },
   {
     id: "care-basic",
@@ -157,9 +157,9 @@ export const defaultSettings: PricingSettings = {
       USD: "Payoneer, Wise or bank transfer",
     },
   },
-  // How "hosting included" works, shown with the care plans.
+  // How hosting works, shown with the care plans.
   hostingNote:
-    "The first year of hosting is free with any website we build. After that, Hosting only and both care plans include hosting with SSL. Shopify stores are hosted by Shopify on your Shopify plan.",
+    "Most sites are hosted free on Vercel or Cloudflare. Dedicated hosting runs on a DigitalOcean monthly plan that you pay DigitalOcean for directly. Shopify stores run on your Shopify plan.",
   priceFactors: ["Number of pages", "Number of products", "Custom features", "Integrations", "Content writing", "Rush delivery"],
   notIncludedAnywhere: [
     "Domain name fee",
