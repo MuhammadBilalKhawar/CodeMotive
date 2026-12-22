@@ -1,6 +1,7 @@
 "use client"
 
 import { useCallback, useEffect, useRef, useState } from "react"
+import { resolveTurnstileSiteKey } from "@/lib/turnstile-keys"
 
 type TurnstileApi = {
   render: (el: HTMLElement, options: Record<string, unknown>) => string
@@ -13,7 +14,12 @@ declare global {
   }
 }
 
-export const turnstileSiteKey = process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY
+// Written out in full so Next.js can inline the values into the browser bundle.
+export const turnstileSiteKey = resolveTurnstileSiteKey({
+  siteKey: process.env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
+  vercelEnv: process.env.NEXT_PUBLIC_VERCEL_ENV,
+  nodeEnv: process.env.NODE_ENV,
+})
 
 let scriptLoader: Promise<void> | null = null
 function loadTurnstile() {

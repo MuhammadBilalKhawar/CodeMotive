@@ -67,7 +67,7 @@ export default async function AdminDashboard({ searchParams }: { searchParams: P
     { label: "AI replies: Groq (GROQ_API_KEY)", ok: on.groq },
     { label: "AI replies: Gemini fallback (GEMINI_API_KEY)", ok: on.gemini },
     { label: "Emails via Resend (RESEND_API_KEY, verified domain)", ok: on.email },
-    { label: "Spam check: Cloudflare Turnstile (site + secret key)", ok: on.turnstile },
+    { label: "Spam check: Cloudflare Turnstile (TURNSTILE_SECRET_KEY)", ok: on.turnstile },
     { label: "Jira tasks (TASK_PROVIDER=jira + JIRA_* keys)", ok: on.jira },
     { label: "Daily digest, care plan invoices and reminders (CRON_SECRET, on Vercel)", ok: on.digest },
   ]

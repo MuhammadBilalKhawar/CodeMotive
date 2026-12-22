@@ -69,7 +69,12 @@ Emails: lead details to `CONTACT_TO_EMAIL` (Reply goes straight to the visitor),
 
 ### 5. Cloudflare Turnstile (spam check, free)
 
-Cloudflare dashboard → Turnstile → add a widget for `code-motive.dev` (and `localhost` for testing) → `NEXT_PUBLIC_TURNSTILE_SITE_KEY` and `TURNSTILE_SECRET_KEY`.
+The widget for `code-motive.dev` exists and its site key is in `lib/turnstile-keys.ts`. Add its secret key in Vercel as `TURNSTILE_SECRET_KEY` (Production), then redeploy. Cloudflare dashboard → Turnstile → the widget → Settings shows it.
+
+- **Live site:** the real widget; the server checks every contact and free mockup request with Cloudflare (siteverify) before anything else runs.
+- **Vercel previews and `npm run dev`:** Cloudflare's always-pass test keys, so the check runs end to end without the real widget.
+- **Unit tests and a local build with no key:** off.
+- If the secret is missing or Cloudflare says it's wrong, forms still go through (rate limit and honeypot still apply) and the server logs an error, so a setup mistake never blocks real leads. The admin dashboard shows whether the secret is set.
 
 ### 6. Jira (one issue per lead)
 
