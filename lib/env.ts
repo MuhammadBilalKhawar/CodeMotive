@@ -1,4 +1,5 @@
 import { z } from "zod"
+import { resolveTurnstileSecret, resolveTurnstileSiteKey } from "@/lib/turnstile-keys"
 
 // Server-side environment. Every integration is optional: when its keys are
 // missing the feature switches off (with a log line) instead of crashing.
@@ -52,13 +53,18 @@ export function getEnv(): Env {
 }
 
 export function features(env = getEnv()) {
+  const turnstileSiteKey = resolveTurnstileSiteKey({
+    siteKey: env.NEXT_PUBLIC_TURNSTILE_SITE_KEY,
+    vercelEnv: process.env.NEXT_PUBLIC_VERCEL_ENV,
+    nodeEnv: process.env.NODE_ENV,
+  })
   return {
     database: Boolean(env.MONGODB_URI),
     admin: Boolean(env.ADMIN_PASSWORD),
     groq: Boolean(env.GROQ_API_KEY),
     gemini: Boolean(env.GEMINI_API_KEY),
     email: Boolean(env.RESEND_API_KEY),
-    turnstile: Boolean(env.TURNSTILE_SECRET_KEY && env.NEXT_PUBLIC_TURNSTILE_SITE_KEY),
+    turnstile: Boolean(resolveTurnstileSecret(turnstileSiteKey, env.TURNSTILE_SECRET_KEY)),
     jira: env.TASK_PROVIDER === "jira" && Boolean(env.JIRA_BASE_URL && env.JIRA_EMAIL && env.JIRA_API_TOKEN),
     digest: Boolean(env.CRON_SECRET && env.RESEND_API_KEY),
   }
@@ -72,7 +78,7 @@ export function logFeatureStatus() {
   if (!f.groq && !f.gemini) off.push("AI replies (GROQ_API_KEY / GEMINI_API_KEY): template reply used")
   else if (!f.groq || !f.gemini) off.push(`AI fallback: only ${f.groq ? "Groq" : "Gemini"} configured`)
   if (!f.email) off.push("Email (RESEND_API_KEY): no lead or confirmation emails")
-  if (!f.turnstile) off.push("Turnstile spam check (NEXT_PUBLIC_TURNSTILE_SITE_KEY + TURNSTILE_SECRET_KEY)")
+  if (!f.turnstile) off.push("Turnstile spam check (TURNSTILE_SECRET_KEY on the live site)")
   if (!f.jira) off.push("Jira tasks (TASK_PROVIDER=jira + JIRA_* keys)")
   if (!f.digest) off.push("Daily follow-up digest email (CRON_SECRET + RESEND_API_KEY)")
   if (off.length) console.info(`[env] Optional features off:\n  - ${off.join("\n  - ")}`)

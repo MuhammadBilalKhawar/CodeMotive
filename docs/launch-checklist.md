@@ -47,7 +47,7 @@ The end-to-end tests build the site with every external service switched off, so
 
 ## Before deploying (Bilal)
 
-- ⬜ **Turnstile secret key:** Cloudflare rejects the current `TURNSTILE_SECRET_KEY`. Re-copy it from Cloudflare → Turnstile → your widget → Settings. Until fixed, the real forms reject every submission.
+- ⬜ **Turnstile secret key:** add the new widget's secret as `TURNSTILE_SECRET_KEY` in Vercel (Production) and redeploy: Cloudflare → Turnstile → the code-motive.dev widget → Settings. The site key is already in the code. Until the secret is right, forms still work but aren't bot-checked (the server logs an error).
 - ⬜ **MongoDB password:** change the Atlas user's password (it was printed in a terminal session) and update `MONGODB_URI`.
 - ⬜ **Google Analytics:** add `NEXT_PUBLIC_GA_ID` (G-…).
 - ⬜ **Clean up test data:** delete the "TEST Bilal" lead in `/admin/leads` and KAN-30 in Jira.
